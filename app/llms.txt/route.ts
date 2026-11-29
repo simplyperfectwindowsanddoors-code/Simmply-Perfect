@@ -8,23 +8,23 @@ const llmsText = `# Simmply Perfect Group
 
 ## Website
 
-${siteUrl}/
+[Official website](${siteUrl}/)
 
 ## Main pages
 
-- ${siteUrl}/
-- ${siteUrl}/about
-- ${siteUrl}/windows-doors
-- ${siteUrl}/interiors
-- ${siteUrl}/renovation
-- ${siteUrl}/metal-works
-- ${siteUrl}/hardwares
-- ${siteUrl}/articles
-- ${siteUrl}/gallery
-- ${siteUrl}/contact
-- ${siteUrl}/careers
-- ${siteUrl}/affiliate
-- ${siteUrl}/partner
+- [Home](${siteUrl}/)
+- [About Simmply Perfect Group](${siteUrl}/about)
+- [Windows & Doors](${siteUrl}/windows-doors)
+- [Interiors](${siteUrl}/interiors)
+- [Renovation](${siteUrl}/renovation)
+- [Metal Works](${siteUrl}/metal-works)
+- [Hardwares](${siteUrl}/hardwares)
+- [Articles](${siteUrl}/articles)
+- [Gallery](${siteUrl}/gallery)
+- [Contact](${siteUrl}/contact)
+- [Careers](${siteUrl}/careers)
+- [Affiliate](${siteUrl}/affiliate)
+- [Partner](${siteUrl}/partner)
 
 ## Topics
 

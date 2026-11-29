@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 
 import "./globals.css";
 import FloatingContact from "@/components/common/FloatingContact";
+import MotionPreferences from "@/components/common/MotionPreferences";
 import { siteUrl } from "@/lib/seo";
 
 const geistSans = Geist({
@@ -174,10 +175,12 @@ export default function RootLayout({
             }).replace(/</g, "\\u003c"),
           }}
         />
-        {children}
+        <MotionPreferences>
+          {children}
 
-        {/* Floating Contact Buttons */}
-        <FloatingContact />
+          {/* Floating Contact Buttons */}
+          <FloatingContact />
+        </MotionPreferences>
       </body>
     </html>
   );

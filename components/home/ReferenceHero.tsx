@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Hammer, KeyRound, Layers, MapPin, MessageCircle, PanelsTopLeft, ShoppingCart, Sofa, Users, Wrench } from "lucide-react";
 import styles from "./ReferenceHero.module.css";
+import HeroVideo from "./HeroVideo";
 
 const divisions = [
   { title: "Windows & Doors", detail: "uPVC | Aluminium | Glass", href: "/windows-doors", image: "/windows-doors.jpg", icon: PanelsTopLeft },
@@ -22,20 +23,7 @@ export default function ReferenceHero() {
     <section aria-labelledby="hero-heading" className={styles.hero}>
       <div className={styles.stage}>
         <div className={styles.film}>
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster="/videos/simmply-perfect-hero-clear-poster.jpg"
-            width={1278}
-            height={568}
-            aria-label="Simmply Perfect Group brand film"
-          >
-            <source src="/videos/simmply-perfect-hero-clear.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+          <HeroVideo />
         </div>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>Simmply Perfect Group <span /></p>

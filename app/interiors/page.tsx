@@ -1,4 +1,6 @@
 "use client";
+
+import { useVisibleAnimation } from "@/lib/use-visible-animation";
 import Footer from "@/components/home/Footer";
 import Navbar from "@/components/layout/Navbar";
 import { motion } from "framer-motion";
@@ -213,24 +215,12 @@ function DraggableCarousel({
 
   const extendedItems = [...items, ...items];
 
-  useEffect(() => {
+  useVisibleAnimation(scrollRef, (elapsed) => {
     const container = scrollRef.current;
     if (!container) return;
-    let animationId: number;
-
-    const scroll = () => {
-      if (!isHovered && !isDragging) {
-        container.scrollLeft += 1;
-        if (container.scrollLeft >= container.scrollWidth / 2) {
-          container.scrollLeft = 0;
-        }
-      }
-      animationId = requestAnimationFrame(scroll);
-    };
-
-    animationId = requestAnimationFrame(scroll);
-    return () => cancelAnimationFrame(animationId);
-  }, [isHovered, isDragging]);
+    container.scrollLeft += elapsed * 0.06;
+    if (container.scrollLeft >= container.scrollWidth / 2) container.scrollLeft = 0;
+  }, !isHovered && !isDragging);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     setIsDragging(true);

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { hardwareCatalogueFile } from "@/data/hardwares";
 import PdfViewer from "@/components/catalogs/PdfViewer";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 import {
@@ -336,6 +336,8 @@ export default function Navbar() {
   const [companiesOpen, setCompaniesOpen] = useState(false);
   const [mobileCompaniesOpen, setMobileCompaniesOpen] = useState(false);
   const [catalogsOpen, setCatalogsOpen] = useState(false);
+  const mobilePanel = useRef<HTMLElement>(null);
+  const menuTrigger = useRef<HTMLButtonElement>(null);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -376,16 +378,49 @@ export default function Navbar() {
   ========================================================= */
 
   useEffect(() => {
+    let previous: boolean | undefined;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+      const next = window.scrollY > 30;
+      if (next !== previous) {
+        previous = next;
+        setScrolled(next);
+      }
     };
-
     handleScroll();
-
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const panel = mobilePanel.current;
+    if (!panel) return;
+    const focusable = () => Array.from(panel.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex="0"]',
+    )).filter((element) => element.getClientRects().length > 0);
+    focusable()[0]?.focus({ preventScroll: true });
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+      if (event.key !== "Tab") return;
+      const controls = focusable();
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKey);
+    const trigger = menuTrigger.current;
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      trigger?.focus({ preventScroll: true });
+    };
+  }, [mobileMenuOpen]);
 
   /* =========================================================
      ROUTE CHANGE
@@ -687,10 +722,13 @@ export default function Navbar() {
             {/* MOBILE MENU BUTTON (SQUARE SHAPE & FIXED DIMENSIONS) */}
 
             <motion.button
+              ref={menuTrigger}
               type="button"
               whileTap={{ scale: 0.92 }}
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
               className="relative z-50 flex h-10 w-10 min-h-10 min-w-10 shrink-0 grow-0 items-center justify-center rounded-lg border border-slate-200 bg-white shadow-sm transition-colors hover:bg-slate-50 active:bg-slate-100 lg:hidden"
             >
               <div className="flex flex-col gap-1.5">
@@ -711,14 +749,21 @@ export default function Navbar() {
         {mobileMenuOpen && (
           <>
             <motion.div
+              aria-hidden="true"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-[300] bg-black/60 backdrop-blur-sm"
+              className="fixed inset-0 z-[1200] bg-black/60"
             />
 
             <motion.aside
+              ref={mobilePanel}
+              id="mobile-navigation"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Main navigation"
+              style={{ willChange: "transform" }}
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
@@ -726,7 +771,7 @@ export default function Navbar() {
                 duration: 0.35,
                 ease: "easeInOut",
               }}
-              className="fixed right-0 top-0 z-[310] flex h-[100dvh] w-[90%] max-w-[380px] flex-col bg-white shadow-2xl"
+              className="fixed right-0 top-0 z-[1210] flex h-[100dvh] w-[90%] max-w-[380px] flex-col bg-white shadow-2xl"
             >
               <div className="flex shrink-0 items-center justify-between border-b border-slate-100 p-6">
                 <div className="flex items-center gap-3">
@@ -751,13 +796,14 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close navigation menu"
                   className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200"
                 >
                   <X size={18} />
                 </button>
               </div>
 
-              <div className="flex flex-1 flex-col gap-2 overflow-y-auto p-6 sm:p-8">
+              <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-6 sm:p-8">
                 {[
                   { href: "/", label: "Home" },
                   { href: "/about", label: "About" },
@@ -784,6 +830,8 @@ export default function Navbar() {
                 <div>
                   <button
                     type="button"
+                    aria-expanded={mobileCompaniesOpen}
+                    aria-controls="mobile-company-links"
                     onClick={() =>
                       setMobileCompaniesOpen((previous) => !previous)
                     }
@@ -804,6 +852,7 @@ export default function Navbar() {
                   <AnimatePresence>
                     {mobileCompaniesOpen && (
                       <motion.div
+                        id="mobile-company-links"
                         initial={{ opacity: 0, height: 0 }}
                         animate={{
                           opacity: 1,

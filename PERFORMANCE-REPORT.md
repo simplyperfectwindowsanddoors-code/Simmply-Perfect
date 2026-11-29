@@ -72,3 +72,37 @@ Date: 2026-08-24
 
 - Field or browser-lab Core Web Vitals data is needed before changing hero video loading.
 - Large source images, raw image elements without explicit intrinsic dimensions, and large interactive client modules remain candidates for separately measured, route-by-route work.
+
+## Scroll, mobile menu and Agentic Browsing follow-up — 29 November 2026
+
+This section supersedes earlier hero/measurement observations for the current checkout. The site remains a Next.js 16 App Router application. Business content, routes, APIs, forms, mail, payments, bookings, font families, media assets, metadata, canonicals, sitemap and robots rules are unchanged by this follow-up.
+
+### Verified causes and changes
+
+- Global transitions applied to every element were competing with Framer Motion's inline transform/opacity updates. Removed that blanket rule and excluded animation-owned inline properties from CSS transitions. Existing hover styles and native smooth anchor scrolling remain. Removed forced 3D promotion of every image and permanent layer hints on generic cards; image appearance and assets are preserved.
+- A shared visibility-aware animation hook now suspends home, windows/doors and interiors carousel loops off-screen, in background tabs and for reduced-motion preferences. Motion steps use elapsed time, and observers/listeners are cleaned up on unmount. Existing drag behavior and carousel contents remain.
+- The navbar uses a passive scroll listener and calls React state setters only when crossing its 30px styling threshold.
+- The mobile drawer keeps its slide animation without a competing CSS transform transition. Its full-viewport backdrop no longer applies an expensive live blur. The panel/backdrop now appear above the floating contact controls, and panel scrolling is contained. Escape, focus containment/restoration, expanded states and accessible names make the menu operable by keyboard and agents.
+- A shared MotionConfig respects the user's reduced-motion preference. The native hero video pauses off-screen, behind scroll-lock overlays, in hidden tabs and under reduced motion; it resumes at its existing playback position when visible again. The video source, dimensions, poster, layout and muted looping remain.
+- llms.txt already existed but used bare URL lists. The actual Lighthouse failure was “File does not appear to contain any links.” Its existing public directory now uses named Markdown links. The read-only site validator checks those links against all indexable routes. No fake WebMCP tools or new business endpoints were added.
+
+### Reproducible local measurements
+
+Chrome 158.0.8127.38, local production server, 390×844 viewport, device scale factor 1, 4× CPU throttle for the menu measurement. These are controlled lab observations, not field Core Web Vitals or a guarantee of timing on every phone.
+
+| Check | Before | After |
+| --- | --- | --- |
+| Mobile menu reaches its settled position within 0.5 CSS pixels | 696 ms | 374 ms |
+| JavaScript animation callbacks in a 1.2-second idle sample at the top of the homepage | 144 | 0 |
+| Lighthouse 13.6 Agentic Browsing | 2/3 | 3/3 |
+| Lighthouse accessibility, unchanged baseline issues | 96 | 96 |
+
+The Agentic Browsing fix addresses an actual failing audit. [Chrome's scoring documentation](https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring) describes this experimental category as readiness checks, not a search ranking score. WebMCP audits remain not applicable because this site does not register tools.
+
+### Validation and remaining work
+
+The production build and all four existing tests pass. Lint passes with zero errors and 73 existing warnings. Runtime validation checks all 14 public pages, the 13 sitemap/discovery entries, robots, API security headers and media MIME types. Browser checks cover menu focus/Tab/Escape/companies, body scroll locking, overlay stacking, video pause/resume, carousel pause/resume, reduced motion and scrolling on home/about/windows-and-doors/interiors/hardwares/contact/gallery. No live forms, emails, payments or bookings were submitted.
+
+Changes are in app/globals.css, app/layout.tsx, app/llms.txt/route.ts, app/interiors/page.tsx, app/windows-doors/page.tsx, components/layout/Navbar.tsx, components/home/ReferenceHero.tsx, components/home/Services.tsx and scripts/validate-site.mjs. New files are components/common/MotionPreferences.tsx, components/home/HeroVideo.tsx and lib/use-visible-animation.ts. No interactive components were converted to server components.
+
+Remaining opportunities: existing contrast/accessibility-name findings and image warnings require separately scoped fixes. Profile field LCP/INP/CLS and image delivery on the real Hostinger deployment before further optimizations. These results do not establish a higher Google ranking or a field performance score.

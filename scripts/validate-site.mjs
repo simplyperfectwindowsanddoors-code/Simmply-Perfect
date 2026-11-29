@@ -89,7 +89,11 @@ for (const file of walk(path.join(root, "app/api")).filter(file => file.endsWith
 }
 const discovery = await request("/llms.txt");
 assert.equal(discovery.status, 200);
-assert.ok((await discovery.text()).includes(`${production}/hardwares`));
+const discoveryText = await discovery.text();
+const discoveryLinks = [...discoveryText.matchAll(/\[[^\]]+\]\((https?:\/\/[^)]+)\)/g)]
+  .map(([, url]) => new URL(url).href);
+assert.ok(discoveryLinks.includes(`${production}/hardwares`));
+assert.deepEqual([...new Set(discoveryLinks)].sort(), indexable.sort(), "llms.txt must link to the indexable pages using Markdown links");
 const pdfVersion = JSON.parse(fs.readFileSync(path.join(root, "node_modules/pdfjs-dist/package.json"), "utf8")).version;
 for (const [file, mime] of [
   ["/videos/simmply-perfect-hero-clear.mp4", /^video\/mp4/],

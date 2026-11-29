@@ -1,5 +1,7 @@
 "use client";
 
+import { useVisibleAnimation } from "@/lib/use-visible-animation";
+
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -524,7 +526,6 @@ function CarouselRow({
   const isDown = useRef(false);
   const startX = useRef(0);
   const scrollLeft = useRef(0);
-  const animationRef = useRef<number | null>(null);
   const isHovered = useRef(false);
   const dragDistance = useRef(0);
 
@@ -547,50 +548,18 @@ function CarouselRow({
       }
     }, 150);
 
-    const continuousScrollUpdate = () => {
-      if (
-        !isDown.current &&
-        !isHovered.current &&
-        container
-      ) {
-        const singleSetWidth =
-          container.scrollWidth / REPEAT_COUNT;
-
-        container.scrollLeft += 1.2;
-
-        if (
-          container.scrollLeft >=
-          singleSetWidth * 3
-        ) {
-          container.scrollLeft = singleSetWidth * 2;
-        } else if (
-          container.scrollLeft <= singleSetWidth
-        ) {
-          container.scrollLeft = singleSetWidth * 2;
-        }
-      }
-
-      animationRef.current =
-        requestAnimationFrame(
-          continuousScrollUpdate
-        );
-    };
-
-    animationRef.current =
-      requestAnimationFrame(
-        continuousScrollUpdate
-      );
-
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(
-          animationRef.current
-        );
-      }
-
-      clearTimeout(timeoutId);
-    };
+    return () => clearTimeout(timeoutId);
   }, []);
+
+  useVisibleAnimation(scrollContainerRef, (elapsed) => {
+    const container = scrollContainerRef.current;
+    if (!container || isDown.current || isHovered.current) return;
+    const singleSetWidth = container.scrollWidth / REPEAT_COUNT;
+    container.scrollLeft += elapsed * 0.072;
+    if (container.scrollLeft >= singleSetWidth * 3 || container.scrollLeft <= singleSetWidth) {
+      container.scrollLeft = singleSetWidth * 2;
+    }
+  });
 
   const handleMouseDown = (
     e: React.MouseEvent
