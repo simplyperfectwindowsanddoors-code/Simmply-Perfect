@@ -807,7 +807,7 @@ export default function MetalWorksPage() {
                         Verified
                       </span>
                     </div>
-                    <p className="mt-2 text-slate-700 leading-relaxed font-medium italic text-[15px] flex-grow">"{item.review}"</p>
+                    <p className="mt-2 text-slate-700 leading-relaxed font-medium italic text-[15px] flex-grow">&quot;{item.review}&quot;</p>
                     <div className="mt-8 pt-6 border-t border-slate-100 flex items-center gap-4">
                       <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0A2E6F] to-blue-500 flex items-center justify-center text-white font-black shadow-md shrink-0">
                         {item.name.charAt(0)}
@@ -835,7 +835,7 @@ export default function MetalWorksPage() {
           <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
             <motion.div {...smoothFadeUp}>
               <span className="inline-block bg-blue-500/10 border border-blue-500/20 text-blue-400 px-5 py-2 rounded-full text-xs font-black uppercase tracking-[0.3em] mb-8">
-                LET'S BUILD SOMETHING AMAZING
+                LET&apos;S BUILD SOMETHING AMAZING
               </span>
 
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight">
@@ -844,7 +844,7 @@ export default function MetalWorksPage() {
               </h2>
 
               <p className="mt-8 max-w-2xl mx-auto text-slate-400 text-lg md:text-xl leading-relaxed">
-                Whether it's stainless steel railings, designer gates,
+                Whether it&apos;s stainless steel railings, designer gates,
                 staircase systems, pergolas, or custom fabrication,
                 our engineers are ready to deliver premium quality
                 solutions tailored to your project.

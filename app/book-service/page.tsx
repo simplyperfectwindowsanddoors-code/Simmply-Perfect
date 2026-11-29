@@ -280,6 +280,7 @@ export default function BookServicePage() {
     useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Initialize the client-only booking identifier after hydration.
     setHasMounted(true);
 
     const timestamp = Date.now()

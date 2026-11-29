@@ -301,7 +301,7 @@ export default function RenovationPage() {
               {selectedCard.type === "service" ? (
                 <div className="mt-8 bg-slate-50 rounded-2xl p-6 border border-slate-100">
                   <h4 className="text-sm font-bold uppercase tracking-widest text-[#0A2E6F] mb-4 flex items-center gap-2">
-                    <Sparkles size={16} /> What's Included
+                    <Sparkles size={16} /> What&apos;s Included
                   </h4>
                   <ul className="space-y-4">
                     {selectedCard.features.map((feature, i) => (
@@ -818,7 +818,7 @@ export default function RenovationPage() {
                   <Quote className="absolute top-6 right-6 text-slate-50 w-24 h-24 -z-0 rotate-12 transition-transform duration-500 group-hover:rotate-0 group-hover:text-blue-50" />
                   <div className="relative z-10">
                     <div className="text-amber-400 text-lg tracking-widest flex gap-1">★★★★★</div>
-                    <p className="mt-6 text-slate-700 leading-relaxed font-medium italic text-[15px]">"{item.review}"</p>
+                    <p className="mt-6 text-slate-700 leading-relaxed font-medium italic text-[15px]">&quot;{item.review}&quot;</p>
                     <div className="mt-8 pt-6 border-t border-slate-100">
                       <h4 className="font-bold text-[#071224]">{item.name}</h4>
                       <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">{item.role}</p>

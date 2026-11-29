@@ -24,8 +24,20 @@ export default function PageStructuredData({
       description,
       isPartOf: { "@id": `${siteUrl}/#website` },
       about: { "@id": `${siteUrl}/#organization` },
+      inLanguage: "en-IN",
+      ...(path !== "/" && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
       ...(serviceName && { mainEntity: { "@id": `${url}#service` } }),
     },
+    ...(path !== "/"
+      ? [{
+          "@type": "BreadcrumbList",
+          "@id": `${url}#breadcrumb`,
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+            { "@type": "ListItem", position: 2, name: title, item: url },
+          ],
+        }]
+      : []),
     ...(serviceName
       ? [{
           "@type": "Service",

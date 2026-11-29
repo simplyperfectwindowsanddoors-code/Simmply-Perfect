@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { hardwareCatalogueFile } from "@/data/hardwares";
+import PdfViewer from "@/components/catalogs/PdfViewer";
 import {
   ArrowUpRight,
   Mail,
@@ -19,6 +21,7 @@ import {
   Layout,
   Construction,
   Layers,
+  Wrench,
   Eye,
   ArrowLeft,
   Sparkles,
@@ -50,6 +53,7 @@ const companies = [
   { label: "Luxury Interiors", href: "/interiors" },
   { label: "Home Renovations", href: "/renovation" },
   { label: "Metal Works", href: "/metal-works" },
+  { label: "Hardwares", href: "/hardwares" },
 ];
 
 const socialLinks = [
@@ -164,6 +168,13 @@ const categoriesData = [
       { name: "Window Grills Catalogue", size: "4.5 MB", url: "/catalogs/window-grills/Window Grills Catalogue.pdf" },
     ],
   },
+  {
+    id: "hardwares",
+    name: "Hardwares",
+    desc: "UPVC window and door hardware, tools and accessories",
+    icon: Wrench,
+    files: [hardwareCatalogueFile],
+  },
 ];
 
 export default function Footer() {
@@ -222,8 +233,8 @@ export default function Footer() {
       });
       if (!response.ok) throw new Error("Failed to register catalog credentials.");
       setIsCatalogSubmitted(true);
-    } catch (error: any) {
-      setCatalogSubmitError(error.message || "Connection timeout.");
+    } catch (error: unknown) {
+      setCatalogSubmitError((error as Error).message || "Connection timeout.");
       setIsCatalogSubmitted(false);
     } finally {
       setIsCatalogSubmitting(false);
@@ -479,32 +490,35 @@ export default function Footer() {
       {/* CATALOG POPUP MODAL */}
       <AnimatePresence>
         {catalogsOpen && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[500] flex items-center justify-center p-3 sm:p-5">
-            <motion.button type="button" onClick={handleCloseCatalogs} className="absolute inset-0 h-full w-full bg-[#020817]/85 backdrop-blur-md" />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[1100] flex items-center justify-center p-3 sm:p-5">
+            <motion.button type="button" aria-label="Close catalog popup" onClick={handleCloseCatalogs} className="absolute inset-0 h-full w-full bg-[#020817]/85 backdrop-blur-md" />
             <motion.div
               initial={{ opacity: 0, y: 30, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.98 }}
               transition={{ duration: 0.25 }}
-              className="relative z-[510] flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-2xl"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Product catalogues"
+              className={`relative z-[510] flex min-h-0 max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-2xl ${isCatalogSubmitted ? "h-[94dvh]" : ""}`}
             >
-              <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-5 py-4 sm:px-7">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0A2E6F] text-white">
+              <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-5 py-4 sm:px-7 [@media(max-height:500px)]:py-2">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0A2E6F] text-white">
                     <FolderOpen className="h-5 w-5" />
                   </div>
-                  <div>
-                    <h2 className="text-lg font-bold text-[#071224] sm:text-xl">Simmply Perfect Catalogs</h2>
-                    <p className="text-xs text-slate-500">Explore & download digital catalogues</p>
+                  <div className="min-w-0">
+                    <h2 className="truncate text-base font-bold text-[#071224] sm:text-xl">Simmply Perfect Catalogs</h2>
+                    <p className="hidden text-xs text-slate-500 sm:block">Explore & download digital catalogues</p>
                   </div>
                 </div>
-                <button type="button" onClick={handleCloseCatalogs} className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900">
+                <button type="button" aria-label="Close catalog popup" onClick={handleCloseCatalogs} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900">
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               {!isCatalogSubmitted ? (
-                <div className="grid flex-1 overflow-y-auto lg:grid-cols-[0.9fr_1.1fr]">
+                <div className="grid min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain lg:grid-cols-[0.9fr_1.1fr]">
                   <div className="relative hidden bg-[#071224] p-10 text-white lg:block">
                     <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-blue-200">
                       <Sparkles className="h-3.5 w-3.5" /> Product Archive
@@ -560,10 +574,10 @@ export default function Footer() {
                   </div>
                 </div>
               ) : (
-                <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
-                  <div className="shrink-0 border-b border-slate-200 bg-slate-50 p-4 lg:w-[300px] lg:border-b-0 lg:border-r">
+                <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex-row">
+                  <div className={`min-h-0 min-w-0 shrink-0 border-b border-slate-200 bg-slate-50 p-3 lg:w-[300px] lg:overflow-y-auto lg:border-b-0 lg:border-r ${activePreviewPdf ? "hidden lg:block" : ""}`}>
                     <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">Categories</p>
-                    <div className="flex gap-2 overflow-x-auto lg:flex-col">
+                    <div className="flex gap-2 overflow-x-auto overscroll-x-contain pb-2 lg:flex-col lg:pb-0">
                       {categoriesData.map((cat) => {
                         const Icon = cat.icon;
                         const active = activeFolderId === cat.id;
@@ -588,11 +602,11 @@ export default function Footer() {
                       })}
                     </div>
                   </div>
-                  <div className="flex-1 overflow-y-auto p-6">
+                  <div className={`min-h-0 min-w-0 flex-1 p-3 sm:p-5 [@media(max-height:500px)]:p-2 ${activePreviewPdf ? "overflow-hidden" : "overflow-y-auto overscroll-contain"}`}>
                     {activeCategoryObject ? (
                       activePreviewPdf ? (
-                        <div className="flex h-full flex-col">
-                          <div className="mb-3 flex items-center justify-between">
+                        <div className="flex h-full min-h-0 min-w-0 flex-col">
+                          <div className="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-2">
                             <button onClick={() => setActivePreviewPdf(null)} className="flex items-center gap-1.5 text-xs font-bold text-[#0A2E6F]">
                               <ArrowLeft className="h-4 w-4" /> Back
                             </button>
@@ -600,7 +614,7 @@ export default function Footer() {
                               <Download className="h-3.5 w-3.5" /> Download PDF
                             </a>
                           </div>
-                          <iframe src={activePreviewPdf.url} title={activePreviewPdf.title} className="h-[500px] w-full rounded-xl border border-slate-200" />
+                          <PdfViewer src={activePreviewPdf.url} title={activePreviewPdf.title} className="flex-1 rounded-xl border border-slate-200" />
                         </div>
                       ) : (
                         <div className="grid gap-3 sm:grid-cols-2">

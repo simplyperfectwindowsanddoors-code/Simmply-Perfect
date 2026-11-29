@@ -61,11 +61,26 @@ const companies = [
       { value: "98.75%", label: "Client Satisfaction" },
     ],
   },
+  {
+    number: "05",
+    title: "Hardwares",
+    subtitle: "Window & Door Hardware, Tools & Accessories",
+    href: "/hardwares",
+    description:
+      "Explore UPVC window and door hardware, from handles, locks, rollers and hinges to gaskets, mesh, fabrication tools and finishing accessories.",
+    image: "/hardwares/door-handle.webp",
+    imageAlt: "Silver door handle and key cylinder on a white door",
+    stats: [
+      { value: "28", label: "Product Categories" },
+      { value: "48", label: "Catalogue Pages" },
+      { value: "uPVC", label: "Hardware & Accessories" },
+    ],
+  },
 ];
 
 export default function Companies() {
   return (
-    <section className="bg-white py-32">
+    <section id="companies" aria-labelledby="companies-title" className="bg-white py-32">
       <div className="mx-auto max-w-7xl px-6">
         {/* =====================================================
             SECTION HEADER
@@ -81,15 +96,15 @@ export default function Companies() {
             Our Companies
           </span>
 
-          <h2 className="mt-6 text-5xl font-black leading-tight text-[#0A1A35] md:text-7xl">
+          <h2 id="companies-title" className="mt-6 text-4xl font-black leading-tight text-[#0A1A35] sm:text-5xl md:text-7xl">
             One Group.
             <br />
-            Four Specialties.
+            Five Specialties.
           </h2>
 
           <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-slate-600">
             Simmply Perfect Group brings together premium expertise in Windows &
-            Doors, Luxury Interiors, Renovation and Metal Works to create
+            Doors, Luxury Interiors, Renovation, Metal Works and Hardwares to create
             exceptional residential and commercial spaces.
           </p>
         </motion.div>
@@ -106,23 +121,21 @@ export default function Companies() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className={`grid items-start gap-10 lg:grid-cols-2 lg:gap-16 ${
-                index % 2 !== 0 ? "lg:[&>*:first-child]:order-2" : ""
-              }`}
+              className="grid min-w-0 items-start gap-10 lg:grid-cols-2 lg:gap-16"
             >
               {/* =================================================
                   DESKTOP IMAGE SIDE (Hidden on Mobile)
               ================================================= */}
               <Link
                 href={company.href}
-                className={`hidden lg:block lg:order-1 ${
-                  index % 2 !== 0 ? "lg:order-2" : ""
+                className={`hidden min-w-0 lg:block ${
+                  index % 2 !== 0 ? "lg:order-2" : "lg:order-1"
                 }`}
               >
                 <div className="group relative cursor-pointer overflow-hidden rounded-[36px]">
                   <img
                     src={company.image}
-                    alt={company.title}
+                    alt={company.imageAlt ?? company.title}
                     loading="lazy"
                     decoding="async"
                     className="
@@ -149,15 +162,15 @@ export default function Companies() {
                   CONTENT SIDE
               ================================================= */}
               <div
-                className={`lg:order-2 flex flex-col ${
-                  index % 2 !== 0 ? "lg:order-1" : ""
+                className={`min-w-0 flex flex-col ${
+                  index % 2 !== 0 ? "lg:order-1" : "lg:order-2"
                 }`}
               >
                 <span className="text-[120px] font-black leading-none text-slate-100 md:text-[150px]">
                   {company.number}
                 </span>
 
-                <h3 className="-mt-5 text-5xl font-black text-[#0A1A35] md:text-6xl">
+                <h3 className="-mt-5 text-4xl font-black text-[#0A1A35] sm:text-5xl md:text-6xl">
                   {company.title}
                 </h3>
 
@@ -180,7 +193,7 @@ export default function Companies() {
                   <div className="group relative cursor-pointer overflow-hidden rounded-[36px]">
                     <img
                       src={company.image}
-                      alt={company.title}
+                      alt={company.imageAlt ?? company.title}
                       loading="lazy"
                       decoding="async"
                       className="

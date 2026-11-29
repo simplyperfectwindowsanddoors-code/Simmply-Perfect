@@ -46,7 +46,7 @@ export default function Testimonials() {
               "
             >
               <p className="text-slate-600 leading-8">
-                "{item.review}"
+                &quot;{item.review}&quot;
               </p>
 
               <h3 className="mt-6 font-bold">

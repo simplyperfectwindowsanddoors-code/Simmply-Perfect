@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { hardwareCatalogueFile } from "@/data/hardwares";
+import PdfViewer from "@/components/catalogs/PdfViewer";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -16,6 +18,7 @@ import {
   Layout,
   Construction,
   Hammer,
+  Wrench,
   Layers,
   Eye,
   ArrowLeft,
@@ -57,6 +60,12 @@ const companyItems = [
     href: "/metal-works",
     description: "Professional architectural metal work solutions",
     icon: Hammer,
+  },
+  {
+    label: "Hardwares",
+    href: "/hardwares",
+    description: "UPVC hardware, tools and accessories",
+    icon: Wrench,
   },
 ];
 
@@ -270,6 +279,14 @@ const categoriesData = [
       },
     ],
   },
+  {
+    id: "hardwares",
+    name: "Hardwares",
+    desc: "UPVC window and door hardware, tools and accessories",
+    icon: Wrench,
+    color: "from-blue-500/10 to-indigo-500/10 border-blue-100/60 text-blue-700",
+    files: [hardwareCatalogueFile],
+  },
 ];
 
 /* =========================================================
@@ -375,6 +392,7 @@ export default function Navbar() {
   ========================================================= */
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Close open navigation menus when the URL changes.
     setMobileMenuOpen(false);
     setMobileCompaniesOpen(false);
     setCompaniesOpen(false);
@@ -458,10 +476,10 @@ export default function Navbar() {
       }
 
       setIsSubmitted(true);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error(error);
 
-      setSubmitError(error.message || "Connection timeout exception.");
+      setSubmitError((error as Error).message || "Connection timeout exception.");
 
       setIsSubmitted(false);
     } finally {
@@ -501,7 +519,8 @@ export default function Navbar() {
     pathname === "/windows-doors" ||
     pathname === "/interiors" ||
     pathname === "/renovation" ||
-    pathname === "/metal-works";
+    pathname === "/metal-works" ||
+    pathname === "/hardwares";
 
   return (
     <>
@@ -509,15 +528,15 @@ export default function Navbar() {
           NAVBAR
       ===================================================== */}
 
-      <header
-        className={`fixed left-0 right-0 top-0 z-[200] w-full transition-all duration-500 ${
-          scrolled
-            ? "border-b border-slate-100 bg-white/95 shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-2xl"
-            : "bg-white/90 backdrop-blur-xl"
-        }`}
-      >
-        <div className="mx-auto max-w-[1600px] px-4 sm:px-5 lg:px-8 xl:px-10">
-          <div className="flex h-20 items-center justify-between gap-3">
+      <header className="fixed inset-x-0 top-2 z-[200] sm:top-3">
+        <div className="mx-auto max-w-[1600px] px-2 sm:px-3 lg:px-4">
+          <div
+            className={`flex h-16 items-center justify-between gap-3 rounded-2xl px-2 ring-1 ring-inset ring-slate-200/80 backdrop-blur-xl transition-all duration-500 lg:px-4 xl:px-6 ${
+              scrolled
+                ? "bg-white/98 shadow-[0_12px_36px_rgba(10,46,111,0.14)]"
+                : "bg-white/95 shadow-[0_6px_24px_rgba(10,46,111,0.08)]"
+            }`}
+          >
             {/* LOGO */}
 
             <Link
@@ -888,7 +907,7 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[500] flex items-center justify-center p-3 sm:p-5"
+            className="fixed inset-0 z-[1100] flex items-center justify-center p-3 sm:p-5"
           >
             {/* BACKDROP */}
             <motion.button
@@ -922,10 +941,13 @@ export default function Navbar() {
                 duration: 0.3,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="relative z-[510] flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_40px_120px_rgba(0,0,0,0.4)]"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Product catalogues"
+              className={`relative z-[510] flex min-h-0 max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_40px_120px_rgba(0,0,0,0.4)] ${isSubmitted ? "h-[94dvh]" : ""}`}
             >
               {/* MODAL HEADER */}
-              <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-5 py-4 sm:px-7">
+              <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-5 py-4 sm:px-7 [@media(max-height:500px)]:py-2">
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0A2E6F] text-white shadow-sm">
                     <FolderOpen className="h-5 w-5" />
@@ -945,6 +967,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={handleCloseCatalogs}
+                  aria-label="Close catalog popup"
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900"
                 >
                   <X className="h-5 w-5" />
@@ -955,7 +978,7 @@ export default function Navbar() {
                   LEAD FORM / CATALOG ARCHIVE
               ================================================= */}
               {!isSubmitted ? (
-                <div className="grid flex-1 overflow-y-auto lg:grid-cols-[0.9fr_1.1fr]">
+                <div className="grid min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain lg:grid-cols-[0.9fr_1.1fr]">
                   {/* LEFT INFORMATION PANEL */}
                   <div className="relative hidden overflow-hidden bg-[#071224] p-10 text-white lg:block">
                     <div
@@ -1178,14 +1201,14 @@ export default function Navbar() {
                 /* =================================================
                     CATALOG LIBRARY (WHEN SUBMITTED)
                 ================================================= */
-                <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
+                <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex-row">
                   {/* CATEGORIES SIDEBAR */}
-                  <div className="shrink-0 border-b border-slate-200 bg-slate-50 p-4 lg:w-[310px] lg:border-b-0 lg:border-r lg:p-5">
+                  <div className={`min-h-0 min-w-0 shrink-0 border-b border-slate-200 bg-slate-50 p-3 lg:w-[310px] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:p-5 ${activePreviewPdf ? "hidden lg:block" : ""}`}>
                     <p className="mb-3 px-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
                       Product Categories
                     </p>
 
-                    <div className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
+                    <div className="flex gap-2 overflow-x-auto overscroll-x-contain pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
                       {categoriesData.map((category) => {
                         const Icon = category.icon;
                         const active = activeFolderId === category.id;
@@ -1234,9 +1257,9 @@ export default function Navbar() {
                   </div>
 
                   {/* CATALOGS CONTENT GRID / PDF PREVIEW */}
-                  <div className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-7">
+                  <div className={`min-h-0 min-w-0 flex-1 p-3 sm:p-5 lg:p-7 [@media(max-height:500px)]:p-2 ${activePreviewPdf ? "overflow-hidden" : "overflow-y-auto overscroll-contain"}`}>
                     {!activeCategoryObject ? (
-                      <div className="flex min-h-[450px] flex-col items-center justify-center text-center">
+                      <div className="flex min-h-[200px] flex-col items-center justify-center py-6 text-center lg:min-h-[450px]">
                         <div className="flex h-20 w-20 items-center justify-center rounded-[24px] bg-blue-50 text-[#0A2E6F]">
                           <FolderOpen className="h-9 w-9" />
                         </div>
@@ -1251,8 +1274,8 @@ export default function Navbar() {
                         </p>
                       </div>
                     ) : activePreviewPdf ? (
-                      <div className="flex h-full min-h-[550px] flex-col">
-                        <div className="mb-4 flex items-center justify-between gap-4">
+                      <div className="flex h-full min-h-0 min-w-0 flex-col">
+                        <div className="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-2">
                           <button
                             type="button"
                             onClick={() => setActivePreviewPdf(null)}
@@ -1272,13 +1295,11 @@ export default function Navbar() {
                           </a>
                         </div>
 
-                        <div className="min-h-[500px] flex-1 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-                          <iframe
-                            src={activePreviewPdf.url}
-                            title={activePreviewPdf.title}
-                            className="h-full min-h-[500px] w-full"
-                          />
-                        </div>
+                        <PdfViewer
+                          src={activePreviewPdf.url}
+                          title={activePreviewPdf.title}
+                          className="flex-1 rounded-xl border border-slate-200"
+                        />
                       </div>
                     ) : (
                       <>

@@ -1,0 +1,206 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ExternalLink, Loader2, Minus, Plus } from "lucide-react";
+import type { PDFDocumentProxy, PDFDocumentLoadingTask, PDFPageProxy, RenderTask } from "pdfjs-dist";
+
+interface PdfViewerProps {
+  src: string;
+  title: string;
+  className?: string;
+}
+
+/** Scrollable pages work without a browser PDF plug-in, including on mobile. */
+export default function PdfViewer({ src, title, className = "" }: PdfViewerProps) {
+  const container = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "200px" });
+    if (container.current) observer.observe(container.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={container} className={`flex min-h-0 min-w-0 flex-col overflow-hidden bg-slate-100 ${className}`}>
+      {visible ? <PdfDocument key={src} src={src} title={title} /> : (
+        <div role="status" className="flex min-h-40 flex-1 items-center justify-center gap-2 p-6 text-sm text-slate-500">
+          <FileLoading /> Preparing catalogue
+        </div>
+      )}
+    </div>
+  );
+}
+
+function FileLoading() {
+  return <Loader2 aria-hidden="true" size={18} className="shrink-0 animate-spin" />;
+}
+
+function PdfDocument({ src, title }: Pick<PdfViewerProps, "src" | "title">) {
+  const scrollArea = useRef<HTMLDivElement>(null);
+  const [document, setDocument] = useState<{ pdf: PDFDocumentProxy; aspectRatio: number } | null>(null);
+  const [error, setError] = useState(false);
+  const [width, setWidth] = useState(0);
+  const [zoom, setZoom] = useState(1);
+
+  useEffect(() => {
+    let cancelled = false;
+    let task: PDFDocumentLoadingTask | undefined;
+    async function load() {
+      try {
+        const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+        if (cancelled) return;
+        const assets = `/vendor/pdfjs/${pdfjs.version}`;
+        pdfjs.GlobalWorkerOptions.workerSrc = `${assets}/pdf.worker.min.mjs`;
+        pdfjs.GlobalWorkerOptions.rendererSrc = `${assets}/pdf.renderer.min.mjs`;
+        task = pdfjs.getDocument({
+          url: src,
+          cMapUrl: `${assets}/cmaps/`,
+          cMapPacked: true,
+          standardFontDataUrl: `${assets}/standard_fonts/`,
+          wasmUrl: `${assets}/wasm/`,
+        });
+        const pdf = await task.promise;
+        const page = await pdf.getPage(1);
+        const viewport = page.getViewport({ scale: 1 });
+        if (!cancelled) setDocument({ pdf, aspectRatio: viewport.width / viewport.height });
+      } catch {
+        if (!cancelled) setError(true);
+      }
+    }
+    void load();
+    return () => {
+      cancelled = true;
+      void task?.destroy().catch(() => {});
+    };
+  }, [src]);
+
+  useEffect(() => {
+    const element = scrollArea.current;
+    if (!element) return;
+    const observer = new ResizeObserver(([entry]) => {
+      setWidth(Math.max(0, Math.floor(entry.contentRect.width - 24)));
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <>
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-2 text-xs text-slate-600 [@media(max-height:500px)]:py-1">
+        <span role="status">{document ? `${document.pdf.numPages} pages · Scroll to browse` : error ? "Preview unavailable" : "Loading catalogue…"}</span>
+        <div className="flex items-center gap-1">
+          <button type="button" aria-label="Zoom out catalogue" disabled={zoom <= 1} onClick={() => setZoom((value) => Math.max(1, value - 0.25))} className="flex h-9 w-9 items-center justify-center rounded-lg text-[#0A2E6F] hover:bg-blue-50 disabled:opacity-30">
+            <Minus size={16} aria-hidden="true" />
+          </button>
+          <span className="min-w-10 text-center tabular-nums">{Math.round(zoom * 100)}%</span>
+          <button type="button" aria-label="Zoom in catalogue" disabled={zoom >= 2} onClick={() => setZoom((value) => Math.min(2, value + 0.25))} className="flex h-9 w-9 items-center justify-center rounded-lg text-[#0A2E6F] hover:bg-blue-50 disabled:opacity-30">
+            <Plus size={16} aria-hidden="true" />
+          </button>
+          <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title} PDF in a new tab`} className="ml-1 flex h-9 items-center gap-1 rounded-lg px-2 font-semibold text-[#0A2E6F] hover:bg-blue-50">
+            Open PDF <ExternalLink size={14} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+      <div ref={scrollArea} role="region" aria-label={`${title}, scrollable catalogue pages`} tabIndex={0} className="min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain p-3 [scrollbar-gutter:stable] [-webkit-overflow-scrolling:touch] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A2E6F]">
+        {error ? (
+          <div role="alert" className="p-6 text-center text-sm leading-7 text-slate-600">
+            This catalogue could not be previewed. You can still{" "}
+            <a href={src} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0A2E6F] underline">open the original PDF</a>{" "}
+            or <a href={src} download className="font-semibold text-[#0A2E6F] underline">download it</a>.
+          </div>
+        ) : document && width > 0 ? (
+          <div className="mx-auto space-y-4" style={{ width: Math.round(width * zoom) }}>
+            {Array.from({ length: document.pdf.numPages }, (_, index) => (
+              <PdfPage key={index} pdf={document.pdf} number={index + 1} width={Math.round(width * zoom)} aspectRatio={document.aspectRatio} root={scrollArea} src={src} />
+            ))}
+          </div>
+        ) : (
+          <div role="status" className="flex min-h-40 items-center justify-center gap-2 p-6 text-sm text-slate-500"><FileLoading /> Loading catalogue pages</div>
+        )}
+      </div>
+    </>
+  );
+}
+
+function PdfPage({ pdf, number, width, aspectRatio, root, src }: {
+  pdf: PDFDocumentProxy;
+  number: number;
+  width: number;
+  aspectRatio: number;
+  root: React.RefObject<HTMLDivElement | null>;
+  src: string;
+}) {
+  const figure = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [nearby, setNearby] = useState(false);
+  const [ratio, setRatio] = useState(aspectRatio);
+  const [text, setText] = useState("");
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setNearby(entry.isIntersecting), {
+      root: root.current, rootMargin: "500px 0px",
+    });
+    if (figure.current) observer.observe(figure.current);
+    return () => observer.disconnect();
+  }, [root]);
+
+  useEffect(() => {
+    const element = canvas.current;
+    if (!nearby || !element) return;
+    let cancelled = false;
+    let render: RenderTask | undefined;
+    let page: PDFPageProxy | undefined;
+    async function draw() {
+      try {
+        page = await pdf.getPage(number);
+        if (cancelled || !element) return;
+        const base = page.getViewport({ scale: 1 });
+        setRatio(base.width / base.height);
+        const viewport = page.getViewport({ scale: width / base.width });
+        const density = Math.min(window.devicePixelRatio || 1, 2);
+        element.width = Math.floor(viewport.width * density);
+        element.height = Math.floor(viewport.height * density);
+        render = page.render({
+          canvas: element, viewport,
+          transform: density === 1 ? undefined : [density, 0, 0, density, 0, 0],
+        });
+        await render.promise;
+        const content = await page.getTextContent();
+        if (!cancelled) {
+          setText(content.items.flatMap((item) => "str" in item ? [item.str] : []).join(" "));
+          setError(false);
+        }
+      } catch {
+        if (!cancelled) setError(true);
+      }
+    }
+    void draw();
+    return () => {
+      cancelled = true;
+      render?.cancel();
+      page?.cleanup();
+      // Offscreen pages keep their space but release their canvas memory.
+      element.width = 0;
+      element.height = 0;
+    };
+  }, [nearby, number, pdf, width]);
+
+  return (
+    <figure ref={figure} aria-label={`Catalogue page ${number} of ${pdf.numPages}`}>
+      <div className="relative overflow-hidden bg-white shadow-sm" style={{ aspectRatio: ratio }}>
+        {nearby && <canvas ref={canvas} role="img" aria-label={`Catalogue page ${number}`} className="block h-full w-full" />}
+        {error && <a href={`${src}#page=${number}`} target="_blank" rel="noopener noreferrer" className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-[#0A2E6F] underline">Open page {number} in the original PDF</a>}
+      </div>
+      <figcaption className="mt-2 text-center text-xs text-slate-500">Page {number} of {pdf.numPages}</figcaption>
+      {/* Mirror canvas text for assistive technologies. */}
+      {text && <p className="sr-only">{text}</p>}
+    </figure>
+  );
+}

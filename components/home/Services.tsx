@@ -1134,7 +1134,7 @@ export default function Services() {
                   </div>
 
                   <p className="mt-6 text-slate-700 leading-relaxed font-medium italic text-[15px]">
-                    "{item.review}"
+                    &quot;{item.review}&quot;
                   </p>
 
                   <div className="mt-8 pt-6 border-t border-slate-200/60">

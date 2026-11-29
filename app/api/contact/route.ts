@@ -504,7 +504,7 @@ Windows & Doors
         status: 200,
       }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("EMAIL ERROR:", error);
 
     return NextResponse.json(

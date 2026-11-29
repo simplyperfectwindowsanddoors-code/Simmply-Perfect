@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import type { SendMailOptions } from "nodemailer";
 import { NextResponse } from "next/server";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import fs from "fs/promises";
@@ -843,7 +844,7 @@ export async function POST(req: Request) {
       contentType: "application/pdf",
     };
 
-    const adminAttachments: any[] = [
+    const adminAttachments: NonNullable<SendMailOptions["attachments"]> = [
       bookingPdfAttachment,
       {
         filename: paymentScreenshot.name || `Payment-${bookingId}.png`,

@@ -142,6 +142,7 @@ export default function JobApplicationForm({
   ========================================================= */
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Reset the existing form when the selected job changes.
     setFormData(
       createInitialFormData(job.title),
     );

@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 const llmsText = `# Simmply Perfect Group
 
-> Simmply Perfect Group provides windows and doors, interior solutions, renovation, metal works, and architectural solutions in Hyderabad.
+> Simmply Perfect Group provides windows and doors, interior solutions, renovation, metal works, UPVC hardware, and architectural solutions in Hyderabad.
 
 ## Website
 
@@ -18,6 +18,7 @@ ${siteUrl}/
 - ${siteUrl}/interiors
 - ${siteUrl}/renovation
 - ${siteUrl}/metal-works
+- ${siteUrl}/hardwares
 - ${siteUrl}/articles
 - ${siteUrl}/gallery
 - ${siteUrl}/contact
@@ -33,6 +34,7 @@ ${siteUrl}/
 - Interior solutions
 - Home and commercial renovation
 - Architectural metal works
+- UPVC window and door hardware, tools and accessories
 `;
 
 export function GET() {

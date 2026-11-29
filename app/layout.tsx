@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Simmply Perfect Group provides premium aluminium and UPVC windows and doors, luxury interior design, home and commercial renovation, custom metal fabrication, and complete architectural solutions in Hyderabad.",
+    "Simmply Perfect Group provides premium aluminium and UPVC windows and doors, luxury interior design, home and commercial renovation, custom metal fabrication, UPVC hardware, and complete architectural solutions in Hyderabad.",
 
   applicationName: "Simmply Perfect Group",
 
@@ -93,7 +93,7 @@ export const metadata: Metadata = {
     title:
       "Simmply Perfect Group | Windows, Doors, Interiors & Architectural Solutions",
     description:
-      "Premium aluminium and UPVC windows and doors, luxury interiors, home and commercial renovation, custom metal works, and architectural solutions from Simmply Perfect Group.",
+      "Premium aluminium and UPVC windows and doors, luxury interiors, home and commercial renovation, custom metal works, UPVC hardware, and architectural solutions from Simmply Perfect Group.",
     images: [
       {
         url: "/logo.png",
@@ -109,11 +109,11 @@ export const metadata: Metadata = {
     title:
       "Simmply Perfect Group | Windows, Doors, Interiors & Architectural Solutions",
     description:
-      "Premium windows and doors, luxury interiors, renovation, metal works and architectural solutions by Simmply Perfect Group.",
+      "Premium windows and doors, luxury interiors, renovation, metal works, hardware and architectural solutions by Simmply Perfect Group.",
     images: ["/logo.png"],
   },
 
-  category: "Architecture, Windows, Doors, Interiors and Renovation",
+  category: "Architecture, Windows, Doors, Interiors, Renovation and Hardware",
 
   icons: {
     icon: "/favicon.ico",

@@ -202,7 +202,7 @@ function DraggableCarousel({
   onItemClick,
 }: {
   items: typeof interiorServices;
-  onItemClick: (item: any) => void;
+  onItemClick: (item: (typeof interiorServices)[number]) => void;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -259,7 +259,7 @@ function DraggableCarousel({
     }
   };
 
-  const handleClick = (e: React.MouseEvent, item: any) => {
+  const handleClick = (e: React.MouseEvent, item: (typeof interiorServices)[number]) => {
     if (dragDistance > 10) {
       e.preventDefault();
       e.stopPropagation();
@@ -311,7 +311,7 @@ function DraggableCarousel({
 
 // --- MAIN PAGE COMPONENT ---
 export default function InteriorsPage() {
-  const [selectedService, setSelectedService] = useState<any>(null);
+  const [selectedService, setSelectedService] = useState<(typeof interiorServices)[number] | null>(null);
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -818,7 +818,7 @@ export default function InteriorsPage() {
                 Featured Projects
               </span>
               <h2 className="mt-4 text-4xl md:text-5xl font-black tracking-tight text-[#071224]">
-                Interiors We've Crafted
+                Interiors We&apos;ve Crafted
               </h2>
             </motion.div>
             <div className="grid lg:grid-cols-12 gap-6 mt-16">
@@ -914,7 +914,7 @@ export default function InteriorsPage() {
                   <Quote className="absolute top-6 right-6 text-white w-24 h-24 -z-0 rotate-12 transition-transform duration-500 group-hover:rotate-0 group-hover:text-blue-100/50" />
                   <div className="relative z-10">
                     <div className="text-amber-400 text-lg tracking-widest flex gap-1">★★★★★</div>
-                    <p className="mt-6 text-slate-700 leading-relaxed font-medium italic text-[15px]">"{item.review}"</p>
+                    <p className="mt-6 text-slate-700 leading-relaxed font-medium italic text-[15px]">&quot;{item.review}&quot;</p>
                     <div className="mt-8 pt-6 border-t border-slate-200">
                       <h4 className="font-bold text-[#071224]">{item.name}</h4>
                       <p className="text-sm text-slate-500">{item.role}</p>

@@ -102,6 +102,13 @@ const businessDivisions = [
     img: "/metal-works.jpg", 
     icon: Shield,
   },
+  {
+    title: "Hardwares",
+    desc: "UPVC window and door handles, locks, rollers, hinges, tools and accessories for fabrication and finishing.",
+    link: "/hardwares",
+    img: "/hardwares/door-handle.webp",
+    icon: Wrench,
+  },
 ];
 
 const whyChooseUs = [
@@ -192,7 +199,7 @@ export default function AboutPage() {
                 </motion.h1>
 
                 <motion.p variants={fadeUp} className="mt-6 text-lg text-slate-600 leading-relaxed font-medium">
-                  We are a premier corporate entity delivering world-class Windows & Doors, luxury Interior Solutions, structural Renovations, and precision Metal Works. Building spaces that inspire living.
+                  We are a premier corporate entity delivering world-class Windows & Doors, luxury Interior Solutions, structural Renovations, precision Metal Works, and window and door Hardwares. Building spaces that inspire living.
                 </motion.p>
 
                 <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 mt-10">
@@ -225,14 +232,14 @@ export default function AboutPage() {
                   transition={{ delay: 0.6, type: "spring", damping: 20 }}
                   className="absolute bottom-4 left-4 right-4 lg:bottom-6 lg:left-6 lg:right-6 bg-white/10 backdrop-blur-xl rounded-3xl p-5 lg:p-6 shadow-2xl border border-white/20"
                 >
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 divide-x divide-white/20">
+                  <div className="grid grid-cols-2 gap-4 divide-x divide-white/20 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
                     {[
                       { value: 5000, suffix: "+", label: "Projects" },
                       { value: 20, suffix: "+", label: "Years Exp." },
                       { value: 99, suffix: "%", label: "Satisfaction" },
-                      { value: 4, suffix: "", label: "Divisions" },
+                      { value: businessDivisions.length, suffix: "", label: "Divisions" },
                     ].map((stat, i) => (
-                      <div key={i} className="text-center px-1 lg:px-2 flex flex-col justify-center">
+                      <div key={i} className="text-center px-1 flex flex-col justify-center">
                         <div className="text-xl sm:text-2xl lg:text-3xl font-black text-white drop-shadow-sm">
                           <CountUp end={stat.value} duration={2.5} enableScrollSpy scrollSpyOnce />
                           {stat.suffix}
@@ -267,7 +274,7 @@ export default function AboutPage() {
                     Established as a benchmark of excellence, Simmply Perfect Group operates with a singular focus: transforming concepts into architectural masterpieces. Our business philosophy is rooted in an uncompromising customer-first approach and a deep commitment to quality.
                   </p>
                   <p>
-                    With deep industry expertise across structural renovations, interior masterplanning, metal fabrication, and advanced window systems, our core strengths lie in our multidisciplinary approach. We bridge the gap between aesthetic luxury and industrial engineering.
+                    With deep industry expertise across structural renovations, interior masterplanning, metal fabrication, advanced window systems, and window and door hardware, our core strengths lie in our multidisciplinary approach. We bridge the gap between aesthetic luxury and industrial engineering.
                   </p>
                 </div>
               </motion.div>
@@ -358,7 +365,7 @@ export default function AboutPage() {
                   <div className="mt-10 bg-gradient-to-br from-[#0A2E6F] to-blue-900 text-white rounded-3xl p-8 shadow-xl border border-blue-800 relative overflow-hidden group">
                     <Quote className="absolute right-4 bottom-4 text-white opacity-10" size={80} />
                     <p className="text-lg font-medium italic leading-relaxed relative z-10 text-blue-50">
-                      "Industrial manufacturing logic and rigorous mathematical tolerance constraints are what ultimately distinguish a luxury conceptual draft from a flawless, real-world structural reality."
+                      &quot;Industrial manufacturing logic and rigorous mathematical tolerance constraints are what ultimately distinguish a luxury conceptual draft from a flawless, real-world structural reality.&quot;
                     </p>
                   </div>
                 </motion.div>
@@ -448,11 +455,11 @@ export default function AboutPage() {
         </section>
 
         {/* 5. LOCAL IMAGES BUSINESS DIVISIONS CARDS */}
-        <section className="py-24 bg-slate-50 border-y border-slate-200/60">
+        <section id="business-divisions" aria-labelledby="business-divisions-title" className="py-24 bg-slate-50 border-y border-slate-200/60">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <span className="text-sm font-bold tracking-widest text-blue-700 uppercase">Core Services</span>
-              <h2 className="mt-4 text-4xl font-black text-slate-900 tracking-tight">Four Specialized Business Divisions</h2>
+              <h2 id="business-divisions-title" className="mt-4 text-3xl font-black text-slate-900 tracking-tight sm:text-4xl">Five Specialized Business Divisions</h2>
             </div>
 
             <motion.div 
@@ -460,18 +467,20 @@ export default function AboutPage() {
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               variants={staggerContainer}
-              className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
+              className="grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-5"
             >
               {businessDivisions.map((division, idx) => (
                 <motion.div 
-                  key={idx} 
-                  variants={fadeUp} 
-                  className="group relative bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:shadow-blue-900/10 transition-all duration-300 flex flex-col h-full"
+                  key={division.title}
+                  variants={fadeUp}
+                  className={`group relative col-span-1 flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-blue-900/10 sm:col-span-2 xl:col-span-1 ${
+                    idx === 3 ? "lg:col-start-2 xl:col-start-auto" : idx === 4 ? "sm:col-start-2 lg:col-start-4 xl:col-start-auto" : ""
+                  }`}
                 >
                   <div className="aspect-[4/3] w-full overflow-hidden relative">
                     <img src={division.img} alt={division.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
-                    <div className="absolute bottom-4 left-4 text-white">
+                    <div className="absolute bottom-4 left-4 right-4 text-white">
                       <division.icon className="mb-2 text-blue-400" size={24} />
                       <h3 className="text-lg font-bold leading-tight">{division.title}</h3>
                     </div>
@@ -627,7 +636,7 @@ export default function AboutPage() {
                   <div className="flex gap-1 text-amber-400 mb-6">
                     {[...Array(5)].map((_, idx) => <Star key={idx} size={18} fill="currentColor" />)}
                   </div>
-                  <p className="text-slate-700 font-medium italic mb-8 line-clamp-4 leading-relaxed">"{item.review}"</p>
+                  <p className="text-slate-700 font-medium italic mb-8 line-clamp-4 leading-relaxed">&quot;{item.review}&quot;</p>
                   <div className="mt-auto border-t border-slate-100 pt-4 flex items-center gap-4">
                     <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg">
                       {item.name.charAt(0)}

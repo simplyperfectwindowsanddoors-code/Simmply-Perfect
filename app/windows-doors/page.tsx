@@ -845,12 +845,12 @@ const reviews = [
 const infiniteReviews = [...reviews, ...reviews];
 
 // Reusable Custom Draggable Carousel Component
-function DraggableCarousel({
+function DraggableCarousel<T extends { title: string; image: string }>({
   items,
   onItemClick,
 }: {
-  items: any[];
-  onItemClick: (item: any) => void;
+  items: T[];
+  onItemClick: (item: T) => void;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -907,7 +907,7 @@ function DraggableCarousel({
     }
   };
 
-  const handleClick = (e: React.MouseEvent, item: any) => {
+  const handleClick = (e: React.MouseEvent, item: T) => {
     if (dragDistance > 10) {
       e.preventDefault();
       e.stopPropagation();
@@ -953,11 +953,11 @@ function DraggableCarousel({
 }
 
 export default function WindowsDoorsPage() {
-  const [selectedWindow, setSelectedWindow] = useState<any>(null);
-  const [selectedGlass, setSelectedGlass] = useState<any>(null);
-  const [selectedDoor, setSelectedDoor] = useState<any>(null);
-  const [selectedCurtain, setSelectedCurtain] = useState<any>(null);
-  const [selectedMaterial, setSelectedMaterial] = useState<any>(null);
+  const [selectedWindow, setSelectedWindow] = useState<((typeof windowTypes)[number] & { gallery?: string[] }) | null>(null);
+  const [selectedGlass, setSelectedGlass] = useState<(typeof glassTypes)[number] | null>(null);
+  const [selectedDoor, setSelectedDoor] = useState<((typeof doorTypes)[number] & { dimensionImage?: string; hardwareImage?: string }) | null>(null);
+  const [selectedCurtain, setSelectedCurtain] = useState<(typeof curtainBlindTypes)[number] | null>(null);
+  const [selectedMaterial, setSelectedMaterial] = useState<(typeof materials)[number] | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const isAnyPopupOpen =
@@ -1964,7 +1964,7 @@ export default function WindowsDoorsPage() {
                   <Quote className="absolute top-6 right-6 text-white w-24 h-24 -z-0 rotate-12 transition-transform duration-500 group-hover:rotate-0 group-hover:text-blue-100/50" />
                   <div className="relative z-10">
                     <div className="text-amber-400 text-lg tracking-widest flex gap-1">★★★★★</div>
-                    <p className="mt-6 text-slate-700 leading-relaxed font-medium italic text-[15px]">"{item.review}"</p>
+                    <p className="mt-6 text-slate-700 leading-relaxed font-medium italic text-[15px]">&quot;{item.review}&quot;</p>
                     <div className="mt-8 pt-6 border-t border-slate-200">
                       <h4 className="font-bold text-[#071224]">{item.name}</h4>
                       <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">{item.role}</p>

@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/seo";
 
 const page = {
   title: "Contact Us",
-  description: "Contact Simmply Perfect Group to discuss windows, doors, interiors, renovation or metal works in Hyderabad.",
+  description: "Contact Simmply Perfect Group to discuss windows, doors, interiors, renovation, metal works or UPVC hardware in Hyderabad.",
   path: "/contact",
 };
 

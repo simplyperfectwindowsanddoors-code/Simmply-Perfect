@@ -12,6 +12,18 @@ const require = createRequire(import.meta.url);
 const nextPluginRequire = createRequire(require.resolve("@next/eslint-plugin-next"));
 const { globSync } = nextPluginRequire("fast-glob");
 const { getRootDirs } = nextPluginRequire("./utils/get-root-dirs.js");
+const parseAddress = require("nodemailer/lib/addressparser");
+
+test("mailer parsing cannot turn quoted text or nested comments into extra recipients", () => {
+  const cases = [
+    ["Team (outer (inner) hidden@example.net) <customer@example.com>", "customer@example.com"],
+    ['Engineering: "Doe; hidden@example.net" <customer@example.com>;', "customer@example.com"],
+    ['"local>part"@example.com', '"local>part"@example.com'],
+  ];
+  for (const [input, expected] of cases) {
+    assert.deepEqual(parseAddress(input, { flatten: true }).map(({ address }) => address), [expected]);
+  }
+});
 
 // Next resolves these as filesystem directories; relative paths/trailing slashes are equivalent.
 const resolveDirectories = (directories) => directories.map((directory) => path.resolve(directory)).sort();

@@ -13,7 +13,7 @@ import Footer from "@/components/home/Footer";
 const page = {
   title: "Windows, Doors & Home Services in Hyderabad",
   description:
-    "Explore Simmply Perfect Group windows and doors, interiors, home and commercial renovation, and custom metal fabrication in Hyderabad.",
+    "Explore Simmply Perfect Group windows and doors, interiors, home and commercial renovation, metal fabrication, and UPVC hardware in Hyderabad.",
   path: "/",
 };
 
