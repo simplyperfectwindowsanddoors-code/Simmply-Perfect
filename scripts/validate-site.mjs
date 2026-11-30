@@ -100,7 +100,8 @@ for (const [file, mime] of [
   ["/catalogs/hardwares/Simmply-Perfect-UPVC-Hardwares.pdf", /^application\/pdf/],
   ...fs.readdirSync(path.join(root, "public/catalogs/interiors")).filter(file => file.endsWith(".pdf"))
     .map(file => [`/catalogs/interiors/${file}`, /^application\/pdf/]),
-  [`/vendor/pdfjs/${pdfVersion}/pdf.worker.min.mjs`, /^(application|text)\/javascript/],
+  [`/vendor/pdfjs/${pdfVersion}/pdf.worker.min.js`, /^(application|text)\/(x-)?javascript\b/],
+  [`/vendor/pdfjs/${pdfVersion}/pdf.renderer.min.js`, /^(application|text)\/(x-)?javascript\b/],
 ]) {
   const response = await fetch(new URL(file, base), { method: "HEAD", signal: AbortSignal.timeout(30000) });
   assert.equal(response.status, 200, file);

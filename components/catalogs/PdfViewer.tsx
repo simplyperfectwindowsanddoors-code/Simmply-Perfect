@@ -102,8 +102,8 @@ function PdfDocument({ src, title, deferPageFetch, variant }: Pick<PdfViewerProp
         const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
         if (cancelled) return;
         const assets = `/vendor/pdfjs/${pdfjs.version}`;
-        pdfjs.GlobalWorkerOptions.workerSrc = `${assets}/pdf.worker.min.mjs`;
-        pdfjs.GlobalWorkerOptions.rendererSrc = `${assets}/pdf.renderer.min.mjs`;
+        pdfjs.GlobalWorkerOptions.workerSrc = `${assets}/pdf.worker.min.js`;
+        pdfjs.GlobalWorkerOptions.rendererSrc = `${assets}/pdf.renderer.min.js`;
         task = pdfjs.getDocument({
           url: src,
           cMapUrl: `${assets}/cmaps/`,

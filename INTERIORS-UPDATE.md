@@ -67,3 +67,11 @@ The Interiors reader starts at 80% zoom and adjusts in 20-percentage-point steps
 The visible review pause/resume button was removed at the user's request. Scrolling speed increased from 26 to 52 pixels per second. Hover, focus, gesture and reduced-motion behavior remains available, as do off-screen and hidden-tab animation suspension.
 
 Validation: clean production build and route/SEO/PDF checks passed. Lint has zero errors and 64 existing warnings. Browser checks verified the rendered 80% scale across all eight viewport widths, zoom limits and steps, fit width, page preservation during expansion, catalogue reset and the unchanged Hardwares default. Review speed measured 51.5px/s; focus pause, reduced-motion and off-screen suspension passed without browser exceptions.
+
+## Hostinger PDF preview compatibility
+
+Reproduced the deployed failure in a desktop browser. Both PDF.js `.mjs` worker URLs returned HTTP 200 with `Content-Type: text/plain`; the browser rejected the module workers with a strict MIME-type error. The PDF itself returned valid `application/pdf` and HTTP 206 byte ranges. Hostinger serves existing `.js` support assets as `application/x-javascript`, which the browser accepts.
+
+The build asset-sync script now also creates `.js` copies of both pinned worker modules, and the shared reader uses those URLs. The module bytes and PDF.js version are unchanged. Original `.mjs` URLs remain available for compatibility. The runtime validator checks both worker URLs and accepts valid JavaScript MIME types, including Hostinger's legacy type. No security protections were relaxed; PDFs, page design, zoom settings, forms and APIs are unchanged.
+
+Validation: clean build, all four existing tests and lint (zero errors, 60 existing warnings) passed. Read-only site checks passed directly and through a local proxy reproducing Hostinger's MIME handling. Browser tests through that proxy rendered the first and last pages of all five Interiors catalogues, including the 104-page children's catalogue, plus the Hardwares reader; the mobile children's preview also fit without overflow. There were no browser or module-worker errors. Hostinger must deploy this commit before the production site uses the new worker URLs; these local checks do not verify deployment completion.

@@ -12,6 +12,9 @@ const output = path.join(root, "public/vendor/pdfjs", version);
 await mkdir(output, { recursive: true });
 for (const file of ["pdf.worker.min.mjs", "pdf.renderer.min.mjs"]) {
   await cp(path.join(packageRoot, "legacy/build", file), path.join(output, file));
+  // Hostinger's static server labels .mjs as text/plain, which module workers reject.
+  // The same ES module bytes work with .js and its recognized JavaScript MIME type.
+  await cp(path.join(packageRoot, "legacy/build", file), path.join(output, file.replace(/\.mjs$/, ".js")));
 }
 for (const directory of ["cmaps", "standard_fonts", "wasm"]) {
   await cp(path.join(packageRoot, directory), path.join(output, directory), { recursive: true });
