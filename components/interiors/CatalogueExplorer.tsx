@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Download, ExternalLink, Eye, FileText, Maximize2, Minimize2, X } from "lucide-react";
 import PdfViewer from "@/components/catalogs/PdfViewer";
@@ -14,6 +15,7 @@ export default function CatalogueExplorer() {
   const heading = useRef<HTMLHeadingElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const expandButton = useRef<HTMLButtonElement>(null);
+  const [reservedHeight, setReservedHeight] = useState(0);
 
   useEffect(() => {
     if (!selected) return;
@@ -50,6 +52,11 @@ export default function CatalogueExplorer() {
     });
   };
 
+  const toggleExpanded = () => {
+    if (!expanded) setReservedHeight(preview.current?.getBoundingClientRect().height || 0);
+    setExpanded((value) => !value);
+  };
+
   return (
     <>
       <div className={styles.catalogues}>
@@ -70,22 +77,37 @@ export default function CatalogueExplorer() {
         ))}
       </div>
       {selected && (
-        <>
+        <div className={styles.previewLayout}>
           {expanded && <button type="button" tabIndex={-1} aria-hidden="true" className={styles.previewBackdrop} onClick={() => setExpanded(false)} />}
+          <div className={styles.previewReaderColumn} style={expanded ? { height: reservedHeight } : undefined}>
           <div ref={preview} id="catalogue-preview" className={`${styles.preview} ${expanded ? styles.previewExpanded : ""}`} role={expanded ? "dialog" : "region"} aria-modal={expanded ? true : undefined} aria-labelledby="catalogue-preview-title">
             <header className={styles.previewHeader}>
               <div className={styles.previewIdentity}><span className={styles.documentIcon}><FileText size={22} aria-hidden="true" /></span><div><p className={styles.previewKicker}>DESIGN LIBRARY</p><h3 id="catalogue-preview-title" ref={heading} tabIndex={-1}>{selected.title} Catalogue</h3><span className={styles.previewMeta}>{selected.pages} pages · {selected.size} · PDF</span></div></div>
               <div className={styles.previewTools}>
                 <a href={selected.url} target="_blank" rel="noopener noreferrer" className={styles.previewOpen}>Open PDF <ExternalLink size={14} aria-hidden="true" /></a>
                 <a href={selected.url} download className={styles.previewDownload}>Download <Download size={14} aria-hidden="true" /></a>
-                <button ref={expandButton} type="button" className={styles.previewToolButton} aria-label={expanded ? "Exit expanded preview" : "Expand preview"} title={expanded ? "Exit expanded preview" : "Expand preview"} aria-pressed={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? <Minimize2 size={17} aria-hidden="true" /> : <Maximize2 size={17} aria-hidden="true" />}</button>
+                <button ref={expandButton} type="button" className={styles.previewToolButton} aria-label={expanded ? "Exit expanded preview" : "Expand preview"} title={expanded ? "Exit expanded preview" : "Expand preview"} aria-pressed={expanded} onClick={toggleExpanded}>{expanded ? <Minimize2 size={17} aria-hidden="true" /> : <Maximize2 size={17} aria-hidden="true" />}</button>
                 <button type="button" className={styles.previewToolButton} aria-label="Close preview" title="Close preview" onClick={closePreview}><X size={18} aria-hidden="true" /><span className="sr-only">Close preview</span></button>
               </div>
             </header>
             <div className={styles.previewNavigation}><label htmlFor="interior-document">Catalogue</label><select id="interior-document" value={selected.id} onChange={(event) => setSelected(interiorCatalogues.find((item) => item.id === event.target.value) || null)}>{interiorCatalogues.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select><span>Browse the collection without leaving the reader.</span></div>
             <PdfViewer key={selected.id} src={selected.url} title={`${selected.title} Catalogue`} className={styles.viewer} deferPageFetch variant="reader" />
           </div>
-        </>
+          </div>
+          <aside className={styles.previewNotes} aria-labelledby="catalogue-notes-title">
+            <p className={styles.eyebrow}>From inspiration to your interior</p>
+            <h3 id="catalogue-notes-title">Find a style.<br />Make it your own.</h3>
+            <p className={styles.previewDescription}>{selected.description} Explore the collection with your own room layout, measurements and preferences in mind.</p>
+            <ol className={styles.previewGuide}>
+              {[
+                ["Choose your direction", "Compare the colours, furniture shapes and finishes across the designs. Shortlist the combinations that feel right for your space."],
+                ["Consider your room", "Note your room dimensions, door and window positions, storage needs and the space around your furniture."],
+                ["Keep your references", "Save the catalogue name and the page numbers you like. Share them when discussing your interior requirements with us."],
+              ].map(([title, description], index) => <li key={title}><span>0{index + 1}</span><div><h4>{title}</h4><p>{description}</p></div></li>)}
+            </ol>
+            <div className={styles.previewEnquiry}><p>Bring your ideas, measurements and favourite catalogue pages into the conversation.</p><Link href="/contact" className={styles.primary}>Discuss your interiors <ExternalLink size={15} aria-hidden="true" /></Link></div>
+          </aside>
+        </div>
       )}
     </>
   );

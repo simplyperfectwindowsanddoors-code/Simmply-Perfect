@@ -198,3 +198,26 @@
   .previewToolButton { width:44px; }
   .previewTools { grid-template-columns:1fr 1fr 44px 44px; }
 }
+
+/* Compact side-by-side catalogue presentation, matching the Hardwares page. */
+.previewLayout { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:start; gap:48px; margin-top:36px; }
+.previewReaderColumn { min-width:0; }
+.previewReaderColumn .preview:not(.previewExpanded) { margin:0; }
+.preview:not(.previewExpanded) .previewHeader { flex-wrap:wrap; gap:14px; padding:18px 20px; }
+.preview:not(.previewExpanded) .previewTools { width:100%; margin:0; }
+.preview:not(.previewExpanded) .previewNavigation { padding:10px 20px; }
+.preview:not(.previewExpanded) .previewNavigation>span { display:none; }
+.preview:not(.previewExpanded) .viewer { height:640px; min-height:340px; max-height:680px; }
+.previewNotes { min-width:0; padding-top:8px; }
+.previewNotes>h3 { margin-top:16px; font:500 36px/1.15 Georgia,serif; letter-spacing:-.8px; }
+.previewDescription { margin-top:20px; color:#58677b; font-size:14px; line-height:1.9; }
+.previewGuide { margin-top:24px; }
+.previewGuide li { display:flex; gap:16px; padding:20px 0; border-top:1px solid #e0e7f0; }
+.previewGuide li>span { display:grid; place-items:center; flex-shrink:0; width:34px; height:34px; border-radius:9px; background:#edf3fc; color:#0a2e6f; font-size:11px; font-weight:700; }
+.previewGuide h4 { color:#10213a; font-size:14px; font-weight:650; }
+.previewGuide p { margin-top:8px; color:#64748b; font-size:13px; line-height:1.85; }
+.previewEnquiry { margin-top:12px; padding:24px; border-radius:12px; border:1px solid #dfe7f3; background:#f7f9fc; }
+.previewEnquiry p { margin-bottom:18px; color:#526175; font-size:13px; line-height:1.8; }
+@media(max-width:1199px) { .previewLayout { gap:32px; }.previewNotes>h3 { font-size:32px; } }
+@media(max-width:900px) { .previewLayout { grid-template-columns:minmax(0,1fr); gap:32px; }.preview:not(.previewExpanded) .viewer { height:65svh; }.previewNotes { padding-top:0; } }
+@media(max-width:639px) { .previewLayout { margin-top:24px; gap:28px; }.preview:not(.previewExpanded) .previewHeader { padding:16px; }.preview:not(.previewExpanded) .previewNavigation { padding:8px 16px; }.preview:not(.previewExpanded) .viewer { min-height:360px; }.previewNotes>h3 { font-size:30px; }.previewDescription { font-size:13px; }.previewGuide li { padding:16px 0; gap:12px; }.previewEnquiry { padding:20px; } }

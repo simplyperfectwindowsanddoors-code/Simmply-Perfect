@@ -16,3 +16,9 @@
 .toolbar button:focus-visible,.pageForm input:focus-visible { outline:3px solid #7da2da; outline-offset:2px; }
 @media(max-width:639px) { .toolbar { gap:8px; padding:8px 10px; }.navigation { flex:1 0 100%; justify-content:center; }.zoom { margin-inline:auto; }.status { display:none; }.button { min-height:44px; height:44px; min-width:44px; }.pageForm { font-size:11px; gap:7px; }.pageForm input { min-height:44px; height:44px; }.pages { padding:12px 8px; } }
 @media(max-width:359px) { .pageLabel { display:none; } }
+.reader { container: pdf-reader / inline-size; }
+@container pdf-reader (max-width:620px) {
+  .navigation { flex:1 0 100%; justify-content:center; }
+  .zoom { margin-inline:auto; }
+  .status { display:none; }
+}

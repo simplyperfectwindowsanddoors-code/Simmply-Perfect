@@ -30,7 +30,7 @@ export default function PdfViewer({ src, title, className = "", deferPageFetch =
   }, []);
 
   return (
-    <div ref={container} className={`flex min-h-0 min-w-0 flex-col overflow-hidden bg-slate-100 ${className}`}>
+    <div ref={container} className={`flex min-h-0 min-w-0 flex-col overflow-hidden bg-slate-100 ${variant === "reader" ? readerStyles.reader : ""} ${className}`}>
       {visible ? <PdfDocument key={src} src={src} title={title} deferPageFetch={deferPageFetch} variant={variant} /> : (
         <div role="status" className="flex min-h-40 flex-1 items-center justify-center gap-2 p-6 text-sm text-slate-500">
           <FileLoading /> Preparing catalogue
