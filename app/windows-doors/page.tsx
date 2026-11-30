@@ -8,6 +8,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/home/Footer";
 import { motion } from "framer-motion";
 import CompanyHero from "@/components/companies/CompanyHero";
+import FrameColours from "@/components/companies/FrameColours";
 import { useRef, useState, useEffect } from "react";
 
 import {
@@ -1048,6 +1049,8 @@ export default function WindowsDoorsPage() {
             <DraggableCarousel items={materials} onItemClick={setSelectedMaterial} />
           </div>
         </section>
+
+        <FrameColours />
 
         {selectedMaterial && (
           <div
