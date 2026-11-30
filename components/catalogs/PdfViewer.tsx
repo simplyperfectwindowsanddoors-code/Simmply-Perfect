@@ -8,10 +8,11 @@ interface PdfViewerProps {
   src: string;
   title: string;
   className?: string;
+  deferPageFetch?: boolean;
 }
 
 /** Scrollable pages work without a browser PDF plug-in, including on mobile. */
-export default function PdfViewer({ src, title, className = "" }: PdfViewerProps) {
+export default function PdfViewer({ src, title, className = "", deferPageFetch = false }: PdfViewerProps) {
   const container = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -28,7 +29,7 @@ export default function PdfViewer({ src, title, className = "" }: PdfViewerProps
 
   return (
     <div ref={container} className={`flex min-h-0 min-w-0 flex-col overflow-hidden bg-slate-100 ${className}`}>
-      {visible ? <PdfDocument key={src} src={src} title={title} /> : (
+      {visible ? <PdfDocument key={src} src={src} title={title} deferPageFetch={deferPageFetch} /> : (
         <div role="status" className="flex min-h-40 flex-1 items-center justify-center gap-2 p-6 text-sm text-slate-500">
           <FileLoading /> Preparing catalogue
         </div>
@@ -41,7 +42,7 @@ function FileLoading() {
   return <Loader2 aria-hidden="true" size={18} className="shrink-0 animate-spin" />;
 }
 
-function PdfDocument({ src, title }: Pick<PdfViewerProps, "src" | "title">) {
+function PdfDocument({ src, title, deferPageFetch }: Pick<PdfViewerProps, "src" | "title" | "deferPageFetch">) {
   const scrollArea = useRef<HTMLDivElement>(null);
   const [document, setDocument] = useState<{ pdf: PDFDocumentProxy; aspectRatio: number } | null>(null);
   const [error, setError] = useState(false);
@@ -64,6 +65,7 @@ function PdfDocument({ src, title }: Pick<PdfViewerProps, "src" | "title">) {
           cMapPacked: true,
           standardFontDataUrl: `${assets}/standard_fonts/`,
           wasmUrl: `${assets}/wasm/`,
+          ...(deferPageFetch ? { disableAutoFetch: true, disableStream: true, rangeChunkSize: 131072 } : {}),
         });
         const pdf = await task.promise;
         const page = await pdf.getPage(1);
@@ -78,7 +80,7 @@ function PdfDocument({ src, title }: Pick<PdfViewerProps, "src" | "title">) {
       cancelled = true;
       void task?.destroy().catch(() => {});
     };
-  }, [src]);
+  }, [src, deferPageFetch]);
 
   useEffect(() => {
     const element = scrollArea.current;

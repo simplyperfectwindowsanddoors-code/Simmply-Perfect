@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/seo";
 
 const page = {
   title: "Interior Works in Hyderabad",
-  description: "Explore Simmply Perfect Group interior solutions for living spaces, bedrooms, kitchens, wardrobes, offices and false ceilings.",
+  description: "Explore residential and commercial interiors, custom furniture, wall and roof finishes, and downloadable living room, bedroom and balcony design catalogues.",
   path: "/interiors",
 };
 
