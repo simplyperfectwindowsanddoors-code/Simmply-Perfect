@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, Quote } from "lucide-react";
+import { Quote } from "lucide-react";
 import { reviewsData } from "@/data/interiors";
 import { useVisibleAnimation } from "@/lib/use-visible-animation";
 import styles from "./Interiors.module.css";
@@ -11,11 +11,10 @@ export default function ClientReviews() {
   const position = useRef(0);
   const loopWidth = useRef(0);
   const resume = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [interacting, setInteracting] = useState(false);
-  const moving = !paused && !hovered && !focused && !interacting;
+  const moving = !hovered && !focused && !interacting;
 
   useEffect(() => {
     const element = viewport.current;
@@ -33,7 +32,7 @@ export default function ClientReviews() {
   useEffect(() => { position.current = viewport.current?.scrollLeft || 0; }, [moving]);
   useVisibleAnimation(viewport, (elapsed) => {
     if (!viewport.current || !loopWidth.current) return;
-    position.current = (position.current + elapsed * 0.026) % loopWidth.current;
+    position.current = (position.current + elapsed * 0.052) % loopWidth.current;
     viewport.current.scrollLeft = position.current;
   }, moving);
 
@@ -48,12 +47,7 @@ export default function ClientReviews() {
 
   return (
     <div className={styles.reviewCarousel}>
-      <div className={styles.reviewControls}>
-        <span>Client experiences</span>
-        <button type="button" onClick={() => setPaused((value) => !value)} aria-pressed={paused} aria-label={paused ? "Resume review scrolling" : "Pause review scrolling"}>
-          {paused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}{paused ? "Resume" : "Pause"}
-        </button>
-      </div>
+      <p className={styles.reviewControls}>Client experiences</p>
       <div ref={viewport} className={styles.reviews} role="region" aria-label="Client experiences, automatically scrolling; focus or hover to pause" tabIndex={0}
         onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
         onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}

@@ -46,7 +46,7 @@ Remaining work is the missing catalogue content above and the site's existing im
 
 ## Review, statistics and PDF-reader refinements
 
-- Client reviews now use a compact continuous carousel. Desktop cards measure about 202px tall, with a smaller quote layout and no visible scrollbar. Auto-scrolling pauses on hover, keyboard focus and touch interaction, and stops off-screen, in hidden tabs or for reduced-motion preferences. A pause/resume button remains available; repeated copies are hidden from assistive technology. Review wording and names are unchanged.
+- Client reviews now use a compact continuous carousel. Desktop cards measure about 202px tall, with a smaller quote layout and no visible scrollbar. Auto-scrolling pauses on hover, keyboard focus and touch interaction, and stops off-screen, in hidden tabs or for reduced-motion preferences. Repeated copies are hidden from assistive technology. Review wording and names are unchanged.
 - Hero statistics use the existing Geist family, tabular numerals, consistent separators and responsive sizing. The original values (1,200+, 10+, 98.20%) are unchanged and fit all eight checked widths.
 - The Interiors PDF preview has a compact header, Open PDF / Download actions, catalogue switching, page-number entry, previous/next page buttons, zoom and fit-to-width. Expanded reading mode fits the mobile viewport above floating site controls, locks background scrolling, traps keyboard focus and supports Escape. The same page remains selected when zooming, expanding or rotating.
 - The enhanced reader is opt-in through a variant prop. The Hardwares/default reader keeps its existing appearance and behavior, verified by a browser regression check. PDF files, other pages, navigation, APIs and business forms are unchanged.
@@ -59,3 +59,11 @@ At the user's request, the inline reader now follows the Hardwares page's two-co
 The toolbar responds to the reader's own width, so controls fit a narrow desktop column as well as mobile screens. Expanding reserves the original column height to avoid shifting the surrounding content. Open PDF, download, catalogue switching, page navigation and the current page across expansion are retained. The enhanced toolbar remains opt-in; the Hardwares/default PDF reader, PDF files, other pages and business integrations are unchanged.
 
 Verified the side layout and absence of horizontal page overflow at 320, 375, 390, 414, 768, 1024, 1280 and 1440px, plus page preservation, catalogue switching and close behavior without browser exceptions. Production build, existing automated tests, lint, TypeScript and route/SEO/PDF checks were repeated for this refinement.
+
+## Preview zoom and review speed
+
+The Interiors reader starts at 80% zoom and adjusts in 20-percentage-point steps, with an 80% minimum and 200% maximum. Fit width still selects 100%; opening another catalogue starts at 80%. The default reader used by Hardwares and catalogue popups continues to start at 100%.
+
+The visible review pause/resume button was removed at the user's request. Scrolling speed increased from 26 to 52 pixels per second. Hover, focus, gesture and reduced-motion behavior remains available, as do off-screen and hidden-tab animation suspension.
+
+Validation: clean production build and route/SEO/PDF checks passed. Lint has zero errors and 64 existing warnings. Browser checks verified the rendered 80% scale across all eight viewport widths, zoom limits and steps, fit width, page preservation during expansion, catalogue reset and the unchanged Hardwares default. Review speed measured 51.5px/s; focus pause, reduced-motion and off-screen suspension passed without browser exceptions.

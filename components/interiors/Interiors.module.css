@@ -147,8 +147,7 @@
 
 /* Compact continuous reviews; native scrolling remains available. */
 .reviewsSection { padding-block:56px; }
-.reviewControls { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; color:#64748b; font-size:11px; }
-.reviewControls button { display:inline-flex; gap:6px; align-items:center; min-height:36px; padding:6px 10px; border:1px solid #dce4ef; border-radius:7px; color:#0a2e6f; background:#fff; font-size:11px; cursor:pointer; }
+.reviewControls { margin-bottom:12px; color:#64748b; font-size:11px; }
 .reviews { position:relative; gap:16px; padding:0 0 4px; scroll-snap-type:none; scrollbar-width:none; scroll-behavior:auto; }
 .reviews::-webkit-scrollbar { display:none; }
 .review { flex:0 0 clamp(280px,30vw,360px); display:grid; grid-template-columns:18px minmax(0,1fr); gap:0 12px; align-content:start; padding:20px; border-radius:12px; }

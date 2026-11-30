@@ -49,7 +49,7 @@ function PdfDocument({ src, title, deferPageFetch, variant }: Pick<PdfViewerProp
   const [document, setDocument] = useState<{ pdf: PDFDocumentProxy; aspectRatio: number } | null>(null);
   const [error, setError] = useState(false);
   const [width, setWidth] = useState(0);
-  const [zoom, setZoom] = useState(1);
+  const [zoom, setZoom] = useState(variant === "reader" ? 0.8 : 1);
   const [currentPage, setCurrentPage] = useState(1);
   const currentPageRef = useRef(1);
   const pageInput = useRef<HTMLInputElement>(null);
@@ -149,9 +149,9 @@ function PdfDocument({ src, title, deferPageFetch, variant }: Pick<PdfViewerProp
           <button type="button" className={readerStyles.button} aria-label="Next PDF page" disabled={!document || currentPage >= document.pdf.numPages} onClick={() => goToPage(currentPage + 1)}><ChevronRight size={16} aria-hidden="true" /></button>
         </div>
         <div className={readerStyles.zoom}>
-          <button type="button" className={readerStyles.button} aria-label="Zoom out catalogue" disabled={zoom <= 1} onClick={() => setZoom((value) => Math.max(1, value - 0.25))}><Minus size={15} aria-hidden="true" /></button>
+          <button type="button" className={readerStyles.button} aria-label="Zoom out catalogue" disabled={zoom <= 0.8} onClick={() => setZoom((value) => Math.max(0.8, Math.round((value - 0.2) * 100) / 100))}><Minus size={15} aria-hidden="true" /></button>
           <span className={readerStyles.zoomValue}>{Math.round(zoom * 100)}%</span>
-          <button type="button" className={readerStyles.button} aria-label="Zoom in catalogue" disabled={zoom >= 2} onClick={() => setZoom((value) => Math.min(2, value + 0.25))}><Plus size={15} aria-hidden="true" /></button>
+          <button type="button" className={readerStyles.button} aria-label="Zoom in catalogue" disabled={zoom >= 2} onClick={() => setZoom((value) => Math.min(2, Math.round((value + 0.2) * 100) / 100))}><Plus size={15} aria-hidden="true" /></button>
           <button type="button" className={readerStyles.button} onClick={() => setZoom(1)} aria-label="Fit PDF to width"><ScanLine size={15} aria-hidden="true" /><span className={readerStyles.fitLabel}>Fit width</span></button>
         </div>
         <span className={readerStyles.status} role="status">{error ? "Preview unavailable" : document ? "Scroll to explore" : "Loading catalogue…"}</span>
