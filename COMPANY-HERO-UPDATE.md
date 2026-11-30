@@ -37,3 +37,11 @@ This is a requested hero presentation change, not a whole-page redesign. It adds
 Removed the image caption boxes from Windows & Doors, Interiors, Renovation, Metal Works and Hardwares at the user's request. Removed the unused shared caption prop and associated desktop/tablet CSS. Image dimensions, crops, hero headings, actions, statistics, the Renovation before/after labels and reveal, and Metal Works enlargement remain intact. No PDF, review, form, API or navigation behavior changed.
 
 Validation: clean production build, full lint (zero errors, 60 existing warnings) and read-only route/metadata/PDF checks passed. Browser checks confirmed absent captions, loaded images and no horizontal overflow on all five pages at 390px and 1440px, without browser exceptions. Desktop Interiors and Hardwares screenshots were inspected.
+
+## About hero desktop fit
+
+Adjusted the About hero shown in the user's screenshot. It previously measured 1,020px tall at both 1440×900 and 1366×650, with a fixed 700px image and 192px/128px desktop padding. `app/about/AboutHero.module.css` now scopes viewport-height-based image sizing, spacing and headline sizing to this hero. The desktop section uses a viewport minimum height and intrinsic content sizing, so content can grow when needed rather than being clipped by a fixed section height.
+
+The existing type family, colors, copy, image, four statistics, counter and entrance animations, links and all content below the About hero are preserved. No other pages, shared styles, metadata, canonical, schema, robots, sitemap, APIs or business integrations changed. No dependencies or browser resize listeners were added.
+
+Browser checks verified the complete hero, both actions and statistics within 13 desktop viewports from 1024×540 to 1920×1080, with no navbar overlap or horizontal text overflow. The section now measures 900px at 1440×900 and 650px at 1366×650. Existing stacked layouts were checked at 768×1024, 390×844 and 320×740. Desktop screenshots at 1440×900 and 1366×650 were visually inspected. Clean build, TypeScript compilation, full lint (zero errors, 60 existing warnings) and all read-only runtime route/SEO/PDF checks passed; there were no browser exceptions.

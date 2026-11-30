@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/home/Footer";
 import CountUp from "react-countup";
 import { motion, AnimatePresence } from "framer-motion";
+import heroStyles from "./AboutHero.module.css";
 
 import {
   Award,
@@ -172,13 +173,13 @@ export default function AboutPage() {
       <main className="bg-slate-50 text-slate-900 overflow-hidden antialiased selection:bg-blue-600 selection:text-white">
         
         {/* 1. ENHANCED HERO SECTION */}
-        <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-white overflow-hidden">
+        <section className={`${heroStyles.hero} relative bg-white overflow-hidden`}>
           <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-60" />
           <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none" />
           
-          <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div className={`${heroStyles.inner} relative max-w-7xl mx-auto px-6 lg:px-8`}>
+            <div className={`${heroStyles.grid} grid lg:grid-cols-2 gap-10 items-center`}>
               
               <motion.div
                 initial="hidden"
@@ -186,11 +187,11 @@ export default function AboutPage() {
                 variants={staggerContainer}
                 className="max-w-2xl z-10"
               >
-                <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50/80 backdrop-blur-sm border border-blue-100 text-blue-700 text-sm font-bold mb-6 shadow-sm">
+                <motion.div variants={fadeUp} className={`${heroStyles.badge} inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50/80 backdrop-blur-sm border border-blue-100 text-blue-700 text-sm font-bold shadow-sm`}>
                   <Award size={16} /> Simmply Perfect Group
                 </motion.div>
                 
-                <motion.h1 variants={fadeUp} className="text-5xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.05]">
+                <motion.h1 variants={fadeUp} className={`${heroStyles.title} font-black text-slate-900 tracking-tight leading-[1.05]`}>
                   Architectural <br />
                   Excellence, <br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-indigo-600 to-blue-500">
@@ -198,11 +199,11 @@ export default function AboutPage() {
                   </span>
                 </motion.h1>
 
-                <motion.p variants={fadeUp} className="mt-6 text-lg text-slate-600 leading-relaxed font-medium">
+                <motion.p variants={fadeUp} className={`${heroStyles.intro} text-slate-600 font-medium`}>
                   We are a premier corporate entity delivering world-class Windows & Doors, luxury Interior Solutions, structural Renovations, precision Metal Works, and window and door Hardwares. Building spaces that inspire living.
                 </motion.p>
 
-                <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 mt-10">
+                <motion.div variants={fadeUp} className={`${heroStyles.actions} flex flex-col sm:flex-row gap-4`}>
                   <Link href="/contact" className="group inline-flex items-center justify-center gap-2 bg-[#0A2E6F] hover:bg-blue-900 text-white px-8 py-4 rounded-xl font-bold text-sm tracking-wide transition-all shadow-lg hover:shadow-blue-900/25">
                     Start Your Project
                     <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -217,7 +218,7 @@ export default function AboutPage() {
                 initial={{ opacity: 0, x: 40 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                className="relative h-[400px] sm:h-[500px] lg:h-[700px] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-blue-900/10 border border-white/50 mt-12 lg:mt-0 w-full"
+                className={`${heroStyles.visual} relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-blue-900/10 border border-white/50 w-full`}
               >
                 <img
                   src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2200"
@@ -230,7 +231,7 @@ export default function AboutPage() {
                   initial={{ y: 50, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.6, type: "spring", damping: 20 }}
-                  className="absolute bottom-4 left-4 right-4 lg:bottom-6 lg:left-6 lg:right-6 bg-white/10 backdrop-blur-xl rounded-3xl p-5 lg:p-6 shadow-2xl border border-white/20"
+                  className={`${heroStyles.statistics} absolute bottom-4 left-4 right-4 lg:bottom-6 lg:left-6 lg:right-6 bg-white/10 backdrop-blur-xl rounded-3xl p-5 shadow-2xl border border-white/20`}
                 >
                   <div className="grid grid-cols-2 gap-4 divide-x divide-white/20 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
                     {[
