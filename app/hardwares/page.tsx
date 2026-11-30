@@ -96,11 +96,6 @@ export default function HardwaresPage() {
                 priority
                 className="h-[380px] w-full rounded-[36px] object-cover shadow-[0_30px_80px_rgba(10,46,111,0.12)] sm:h-[480px] lg:h-[540px]"
               />
-              <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/70 bg-white/95 px-5 py-4 shadow-lg">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#0A2E6F]">
-                  Form. Function. Finishing touches.
-                </p>
-              </div>
             </div>
           </div>
         </section>

@@ -1011,7 +1011,6 @@ export default function WindowsDoorsPage() {
           title={<>Engineered<br />For<br /><em>Luxury Living</em></>}
           description="Discover premium uPVC, Aluminum, Wooden, WPC and Steel windows & doors designed for security, comfort and timeless elegance."
           image={{ src: "/about/hero.jpg", alt: "White-framed windows and a glazed entrance door on a brick home" }}
-          caption={{ title: "Luxury Living", description: "Security, comfort and timeless elegance." }}
           actions={[
             { label: "Book Consultation", href: "/contact" },
             { label: "Explore Collection", href: "#materials" },

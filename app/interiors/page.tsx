@@ -30,7 +30,6 @@ export default function InteriorsPage() {
               </div>
               <div className={styles.heroVisual}>
                 <div className={styles.heroImage}><Image src="/interiors/hero.jpg" alt="Warm interior with layered lighting, furniture and coordinated finishes" fill priority sizes="(min-width: 1280px) 630px, (min-width: 640px) 50vw, 100vw" className={styles.cover} /></div>
-                <div className={styles.heroCaption}><p>Crafted for life.</p><span>Thoughtful spaces. Personal details. A place to belong.</span></div>
               </div>
             </div>
             <div className={styles.proof} aria-label="Interiors experience"><div><strong>1,200+</strong><span>Projects delivered</span></div><div><strong>10+</strong><span>Years of experience</span></div><div><strong>98.20%</strong><span>Client satisfaction</span></div></div>

@@ -1,6 +1,6 @@
 # Company hero consistency update
 
-Updated the `/windows-doors`, `/renovation` and `/metal-works` heroes to follow the existing `/interiors` reference: a breadcrumb, serif headline with navy italic emphasis, aligned actions, service tags, rounded photography and a caption. The existing Interiors page is unchanged.
+Updated the `/windows-doors`, `/renovation` and `/metal-works` heroes to follow the existing `/interiors` reference: a breadcrumb, serif headline with navy italic emphasis, aligned actions, service tags and rounded photography.
 
 ## Files and architecture
 
@@ -31,3 +31,9 @@ This is a requested hero presentation change, not a whole-page redesign. It adds
 - Browser checks passed for all three pages at 320, 375, 390, 414, 640, 768, 1024, 1280 and 1440px: no horizontal page or headline overflow, correctly sized actions, working anchor destinations, correct statistics and loaded hero images.
 - Desktop/mobile screenshots were inspected. Before/after reveal, external shop link, image enlargement and close behavior passed without browser exceptions.
 - Read-only runtime validation passed for all 14 pages, 13 sitemap entries, metadata/canonicals, JSON-LD, robots, API policies and PDF/media delivery. No live business submissions were made.
+
+## Hero caption removal
+
+Removed the image caption boxes from Windows & Doors, Interiors, Renovation, Metal Works and Hardwares at the user's request. Removed the unused shared caption prop and associated desktop/tablet CSS. Image dimensions, crops, hero headings, actions, statistics, the Renovation before/after labels and reveal, and Metal Works enlargement remain intact. No PDF, review, form, API or navigation behavior changed.
+
+Validation: clean production build, full lint (zero errors, 60 existing warnings) and read-only route/metadata/PDF checks passed. Browser checks confirmed absent captions, loaded images and no horizontal overflow on all five pages at 390px and 1440px, without browser exceptions. Desktop Interiors and Hardwares screenshots were inspected.

@@ -242,7 +242,6 @@ export default function MetalWorksPage() {
           title={<>Precision<br />Metal<br /><em>Fabrication</em></>}
           description="Simmply Perfect delivers premium architectural metal fabrication including stainless steel railings, iron gates, staircase systems, pergolas, safety doors, window grills and custom structural fabrication."
           image={{ src: "/metalworks/iron-gates.jpg", alt: "Decorative black and gold metal entrance gates" }}
-          caption={{ title: "Precision Metal Fabrication", description: "Premium architectural metal fabrication." }}
           actions={[
             { label: "Get Free Quote", href: "/contact" },
             { label: "Explore Services", href: "#services" },

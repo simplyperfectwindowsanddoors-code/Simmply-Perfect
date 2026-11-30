@@ -366,7 +366,6 @@ export default function RenovationPage() {
           title={<>Transform Old<br />Spaces Into<br /><em>Modern Masterpieces</em></>}
           description="Whether it’s a single-room makeover or a complete residential or commercial renovation, our team delivers comprehensive renovation solutions designed to enhance functionality, aesthetics, and long-term value."
           image={{ src: "/renovation/hero-after.jpg", alt: "Renovated kitchen with coordinated cabinetry and warm lighting" }}
-          caption={{ title: "Modern Masterpieces", description: "Functionality, aesthetics and long-term value." }}
           actions={[
             { label: "Explore Renovations", href: "#infrastructure" },
             { label: "Get Consultation", href: "/contact" },

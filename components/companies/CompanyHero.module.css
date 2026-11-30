@@ -26,9 +26,6 @@
 .imageButton { display:block; width:100%; height:100%; cursor:zoom-in; }
 .imageButton:hover,.imageButton:active { transform:none; }
 .imageButton:focus-visible { outline:3px solid #7da2da; outline-offset:-5px; }
-.caption { position:absolute; left:20px; right:20px; bottom:20px; padding:18px 20px; color:#fff; background:#10213ddf; border:1px solid #ffffff30; border-radius:12px; pointer-events:none; }
-.caption p { font:400 23px/1.2 Georgia,serif; }
-.caption span { display:block; margin-top:6px; font-size:11px; color:#e0e8f3; }
 .proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:620px; margin-top:40px; }
 .proof>div { padding:0 24px; border-left:1px solid #d6e0ee; }
 .proof>div:first-child { padding-left:0; border-left:0; }
@@ -37,7 +34,6 @@
 @media(max-width:900px) {
   .wrap { padding-inline:24px; }.grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; }
   .hero h1 { font-size:48px; letter-spacing:-1.8px; }.image { aspect-ratio:.83; border-top-left-radius:48px; }
-  .caption { left:12px; right:12px; bottom:12px; padding:14px; }.caption p { font-size:20px; }
   .primary,.secondary { padding-inline:12px; }
 }
 @media(max-width:639px) {

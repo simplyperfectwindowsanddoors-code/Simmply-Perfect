@@ -11,7 +11,6 @@ interface CompanyHeroProps {
   title: ReactNode;
   description: string;
   image: { src: string; alt: string };
-  caption: { title: string; description: string };
   actions: { label: string; href: string; external?: boolean; icon?: LucideIcon }[];
   tags: { label: string; icon: LucideIcon }[];
   statistics?: { value: string; label: string }[];
@@ -20,7 +19,7 @@ interface CompanyHeroProps {
 }
 
 /** Shared company-page hero, styled to match the existing Interiors reference. */
-export default function CompanyHero({ id, name, eyebrow, title, description, image, caption, actions, tags, statistics, visual, onImageClick }: CompanyHeroProps) {
+export default function CompanyHero({ id, name, eyebrow, title, description, image, actions, tags, statistics, visual, onImageClick }: CompanyHeroProps) {
   const photo = <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1280px) 630px, (min-width: 640px) 50vw, 100vw" className={styles.cover} />;
 
   return (
@@ -50,7 +49,6 @@ export default function CompanyHero({ id, name, eyebrow, title, description, ima
             <div className={styles.image}>
               {visual || (onImageClick ? <button type="button" className={styles.imageButton} onClick={onImageClick} aria-label={`Enlarge ${image.alt.toLowerCase()}`}>{photo}</button> : photo)}
             </div>
-            <div className={styles.caption}><p>{caption.title}</p><span>{caption.description}</span></div>
           </div>
         </div>
         {statistics && <div className={styles.proof} aria-label={`${name} experience`}>
