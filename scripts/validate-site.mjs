@@ -98,15 +98,15 @@ const pdfVersion = JSON.parse(fs.readFileSync(path.join(root, "node_modules/pdfj
 for (const [file, mime] of [
   ["/videos/simmply-perfect-hero-clear.mp4", /^video\/mp4/],
   ["/catalogs/hardwares/Simmply-Perfect-UPVC-Hardwares.pdf", /^application\/pdf/],
-  ...fs.readdirSync(path.join(root, "public/catalogs/interiors")).filter(file => file.endsWith(".pdf"))
-    .map(file => [`/catalogs/interiors/${file}`, /^application\/pdf/]),
+  ...["interiors", "metal-works"].flatMap(directory => fs.readdirSync(path.join(root, "public/catalogs", directory))
+    .filter(file => file.endsWith(".pdf")).map(file => [`/catalogs/${directory}/${file}`, /^application\/pdf/])),
   [`/vendor/pdfjs/${pdfVersion}/pdf.worker.min.js`, /^(application|text)\/(x-)?javascript\b/],
   [`/vendor/pdfjs/${pdfVersion}/pdf.renderer.min.js`, /^(application|text)\/(x-)?javascript\b/],
 ]) {
   const response = await fetch(new URL(file, base), { method: "HEAD", signal: AbortSignal.timeout(30000) });
   assert.equal(response.status, 200, file);
   assert.match(response.headers.get("content-type") || "", mime, `${file}: MIME type with nosniff`);
-  if (file.startsWith("/catalogs/interiors/")) {
+  if (file.startsWith("/catalogs/interiors/") || file.startsWith("/catalogs/metal-works/")) {
     const range = await fetch(new URL(file, base), { headers: { Range: "bytes=0-4" }, signal: AbortSignal.timeout(30000) });
     assert.equal(range.status, 206, `${file}: byte-range support for on-demand PDF pages`);
     assert.equal(await range.text(), "%PDF-", `${file}: valid PDF header`);

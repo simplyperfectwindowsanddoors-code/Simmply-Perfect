@@ -214,6 +214,16 @@
 .previewGuide p { margin-top:8px; color:#64748b; font-size:13px; line-height:1.85; }
 .previewEnquiry { margin-top:12px; padding:24px; border-radius:12px; border:1px solid #dfe7f3; background:#f7f9fc; }
 .previewEnquiry p { margin-bottom:18px; color:#526175; font-size:13px; line-height:1.8; }
+.metalCatalogues { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.metalSection,.metalPreview { scroll-margin-top:96px; }
+.metalCatalogues .book { aspect-ratio:1.5; }
+@media(max-width:639px) {
+  .metalCatalogues { grid-template-columns:1fr; }
+  .metalCatalogues .catalogue { display:grid; grid-template-columns:100px minmax(0,1fr); }
+  .metalCatalogues .book { aspect-ratio:auto; height:100%; min-height:200px; }
+  .metalCatalogues .bookImage { padding:8px; }
+  .metalCatalogues .catalogueBody p { display:block; }
+}
 @media(max-width:1199px) { .previewLayout { gap:32px; }.previewNotes>h3 { font-size:32px; } }
 @media(max-width:900px) { .previewLayout { grid-template-columns:minmax(0,1fr); gap:32px; }.preview:not(.previewExpanded) .viewer { height:65svh; }.previewNotes { padding-top:0; } }
 @media(max-width:639px) { .previewLayout { margin-top:24px; gap:28px; }.preview:not(.previewExpanded) .previewHeader { padding:16px; }.preview:not(.previewExpanded) .previewNavigation { padding:8px 16px; }.preview:not(.previewExpanded) .viewer { min-height:360px; }.previewNotes>h3 { font-size:30px; }.previewDescription { font-size:13px; }.previewGuide li { padding:16px 0; gap:12px; }.previewEnquiry { padding:20px; } }

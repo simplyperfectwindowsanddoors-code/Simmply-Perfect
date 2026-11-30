@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/home/Footer";
 import CompanyHero from "@/components/companies/CompanyHero";
+import MetalCatalogues from "@/components/metalworks/MetalCatalogues";
 import { motion, AnimatePresence, type Transition } from "framer-motion";
 
 import {
@@ -253,6 +254,8 @@ export default function MetalWorksPage() {
           ]}
           onImageClick={() => setSelectedImage("/metalworks/iron-gates.jpg")}
         />
+
+        <MetalCatalogues />
 
         {/* ========================================= */}
         {/* ABOUT DIVISION */}
