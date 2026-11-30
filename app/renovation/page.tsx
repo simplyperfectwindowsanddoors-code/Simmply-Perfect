@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/home/Footer";
-import CountUp from "react-countup";
+import Image from "next/image";
+import CompanyHero from "@/components/companies/CompanyHero";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import {
@@ -11,6 +12,7 @@ import {
   CheckCircle2,
   Check,
   Hammer,
+  House,
   Paintbrush,
   Building2,
   ChevronDown,
@@ -357,93 +359,42 @@ export default function RenovationPage() {
       </AnimatePresence>
 
       <main className="bg-white overflow-hidden">
-        {/* HERO SECTION */}
-        <section className="pt-40 pb-28 bg-white">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="grid lg:grid-cols-2 gap-20 items-center">
-              {/* LEFT */}
-              <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-                <h1 className="mt-6 text-5xl md:text-6xl xl:text-7xl font-black text-[#071224] tracking-tight leading-[0.95]">
-                  Transform Old <br /> Spaces Into  <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0A2E6F] via-[#1E4ED8] to-indigo-600">Modern Masterpieces</span>
-                </h1>
-                <p className="mt-8 text-lg text-slate-600 leading-8 max-w-xl">
-                  Whether it’s a single-room makeover or a complete residential or commercial renovation, our team delivers comprehensive renovation solutions designed to enhance functionality, aesthetics, and long-term value.
-                </p>
-                <div className="flex flex-wrap gap-4 mt-10">
-                  <Link href="#infrastructure" className="inline-flex items-center justify-center bg-[#0A2E6F] text-white px-8 py-4 rounded-full font-semibold hover:scale-105 transition-all shadow-lg shadow-blue-900/20">Explore Renovations</Link>
-                  <Link href="/contact" className="inline-flex items-center justify-center border border-slate-300 px-8 py-4 rounded-full font-semibold hover:border-[#0A2E6F] hover:text-[#0A2E6F] transition-all bg-white">Get Consultation</Link>
-                </div>
-                <div className="grid grid-cols-3 mt-14 sm:mt-16 py-8 rounded-[2rem] bg-white border border-slate-200/80 shadow-[0_15px_40px_rgba(0,0,0,0.04)] divide-x divide-slate-200">
-                  {[
-                    { value: 1000, suffix: "+", label: "PROJECTS\nDELIVERED" },
-                    { value: 10, suffix: "+", label: "YEARS\nEXPERIENCE" },
-                    { value: 97.57, suffix: "%", label: "CLIENT\nSATISFACTION", decimals: 2 },
-                  ].map((item, index) => (
-                    <div key={index} className="flex flex-col items-center text-center justify-start px-2 sm:px-4">
-                      <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1A2E6F] tracking-tight flex items-baseline justify-center">
-                        <CountUp 
-                          end={item.value} 
-                          duration={3} 
-                          delay={0.2} 
-                          decimals={item.decimals ?? 0} 
-                          enableScrollSpy 
-                          scrollSpyOnce 
-                          separator="," 
-                        />
-                        <span className="ml-0.5">{item.suffix}</span>
-                      </h3>
-                      <div className="w-8 h-[2px] bg-slate-300 rounded-full my-4" />
-                      <p className="text-[9px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-widest leading-relaxed whitespace-pre-line">
-                        {item.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* RIGHT */}
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                className="relative"
-              >
-                <div className="relative h-[650px] w-full rounded-[40px] overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.15)] bg-slate-100">
-                  
-                  {/* 1. BACKGROUND IMAGE (BEFORE) */}
-                  <img
-                    src="/renovation/hero-before.jpg"
-                    alt="Before Renovation"
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-
-                  {/* 2. FOREGROUND IMAGE (AFTER) */}
-                  <motion.div
-                    className="absolute inset-0 z-0"
-                    initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                    animate={{ clipPath: "inset(0% 0% 0% 50%)" }}
-                    transition={{ duration: 2.5, ease: "easeOut", delay: 0.5 }}
-                  >
-                    <img
-                      src="/renovation/hero-after.jpg"
-                      alt="After Renovation"
-                      className="absolute inset-0 w-full h-full object-cover"
-                    />
-                  </motion.div>
-                  {/* 4. STATIC BADGES */}
-                  <div className="absolute top-6 left-6 bg-red-500 text-white px-5 py-2 rounded-full font-bold text-sm z-20 shadow-lg shadow-red-500/20">
-                    BEFORE
-                  </div>
-                  <div className="absolute top-6 right-6 bg-emerald-500 text-white px-5 py-2 rounded-full font-bold text-sm z-20 shadow-lg shadow-emerald-500/20">
-                    AFTER
-                  </div>
-
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+        <CompanyHero
+          id="renovation"
+          name="Renovation"
+          eyebrow="Simmply Perfect Renovation"
+          title={<>Transform Old<br />Spaces Into<br /><em>Modern Masterpieces</em></>}
+          description="Whether it’s a single-room makeover or a complete residential or commercial renovation, our team delivers comprehensive renovation solutions designed to enhance functionality, aesthetics, and long-term value."
+          image={{ src: "/renovation/hero-after.jpg", alt: "Renovated kitchen with coordinated cabinetry and warm lighting" }}
+          caption={{ title: "Modern Masterpieces", description: "Functionality, aesthetics and long-term value." }}
+          actions={[
+            { label: "Explore Renovations", href: "#infrastructure" },
+            { label: "Get Consultation", href: "/contact" },
+          ]}
+          tags={[
+            { label: "Residential", icon: House },
+            { label: "Commercial", icon: Building2 },
+            { label: "Complete renovation", icon: Hammer },
+          ]}
+          statistics={[
+            { value: "1,000+", label: "Projects delivered" },
+            { value: "10+", label: "Years experience" },
+            { value: "97.57%", label: "Client satisfaction" },
+          ]}
+          visual={<>
+            <Image src="/renovation/hero-before.jpg" alt="Kitchen before renovation with worn cabinets and tiled surfaces" fill priority sizes="(min-width: 1280px) 630px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+            <motion.div
+              className="absolute inset-0"
+              initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
+              animate={{ clipPath: "inset(0% 0% 0% 50%)" }}
+              transition={{ duration: 2.5, ease: "easeOut", delay: 0.5 }}
+            >
+              <Image src="/renovation/hero-after.jpg" alt="Kitchen after renovation with new cabinets, countertops and lighting" fill priority sizes="(min-width: 1280px) 630px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+            </motion.div>
+            <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-white/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#0a2e6f]">Before</span>
+            <span className="absolute right-4 top-4 rounded-full border border-white/70 bg-white/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#0a2e6f]">After</span>
+          </>}
+        />
 
         {/* RENOVATION SERVICES */}
         <section id="services" className="py-32 bg-slate-50 scroll-mt-20">

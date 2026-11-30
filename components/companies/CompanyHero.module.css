@@ -1,0 +1,49 @@
+.hero { --navy:#0a2e6f; padding:112px 0 60px; color:#101f38; background:linear-gradient(125deg,#f7f9fc,#fff 65%); font-family:var(--font-geist-sans),sans-serif; }
+.wrap { width:min(1280px,100%); margin-inline:auto; padding-inline:32px; }
+.breadcrumb { display:flex; gap:10px; align-items:center; font-size:12px; color:#64748b; margin-bottom:30px; }
+.breadcrumb a { display:inline-flex; align-items:center; }
+.grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:60px; align-items:center; }
+.copy { min-width:0; }
+.eyebrow { display:flex; align-items:center; gap:12px; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--navy); }
+.eyebrow::before { content:""; width:28px; height:1px; background:currentColor; flex-shrink:0; }
+.hero h1 { font:500 clamp(48px,5.2vw,76px)/1.02 Georgia,serif; letter-spacing:-2.8px; margin:22px 0; }
+.hero h1 em { color:var(--navy); }
+.intro { max-width:450px; color:#536176; font-size:15px; line-height:1.85; }
+.actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:450px; gap:12px; margin-top:28px; }
+.primary,.secondary { display:inline-flex; justify-content:center; align-items:center; gap:9px; min-width:0; min-height:48px; padding:13px 20px; border:1px solid var(--navy); border-radius:10px; font:600 13px/1.4 var(--font-geist-sans),sans-serif; text-align:center; text-decoration:none; cursor:pointer; }
+.primary { background:var(--navy); color:#fff; }
+.secondary { color:var(--navy); background:#fff; border-color:#d8e0ec; }
+.primary:hover { background:#08265c; }
+.secondary:hover { background:#f3f6fb; border-color:#a3b6d3; }
+.primary svg,.secondary svg { flex-shrink:0; }
+.extraAction { grid-column:1/-1; background:#f3f6fb; }
+.tags { display:flex; flex-wrap:wrap; gap:16px; margin-top:28px; color:#526175; font-size:11px; }
+.tags li { display:flex; gap:6px; align-items:center; }
+.tags svg { flex-shrink:0; }
+.visual { position:relative; min-width:0; }
+.image { position:relative; aspect-ratio:1.18; overflow:hidden; border-radius:80px 16px 16px 16px; background:#e9edf3; }
+.cover { object-fit:cover; }
+.imageButton { display:block; width:100%; height:100%; cursor:zoom-in; }
+.imageButton:hover,.imageButton:active { transform:none; }
+.imageButton:focus-visible { outline:3px solid #7da2da; outline-offset:-5px; }
+.caption { position:absolute; left:20px; right:20px; bottom:20px; padding:18px 20px; color:#fff; background:#10213ddf; border:1px solid #ffffff30; border-radius:12px; pointer-events:none; }
+.caption p { font:400 23px/1.2 Georgia,serif; }
+.caption span { display:block; margin-top:6px; font-size:11px; color:#e0e8f3; }
+.proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:620px; margin-top:40px; }
+.proof>div { padding:0 24px; border-left:1px solid #d6e0ee; }
+.proof>div:first-child { padding-left:0; border-left:0; }
+.proof strong { display:block; color:var(--navy); font:650 32px/1.15 var(--font-geist-sans),sans-serif; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
+.proof span { display:block; margin-top:9px; color:#64748b; font-size:10px; font-weight:600; letter-spacing:.7px; text-transform:uppercase; line-height:1.6; }
+@media(max-width:900px) {
+  .wrap { padding-inline:24px; }.grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; }
+  .hero h1 { font-size:48px; letter-spacing:-1.8px; }.image { aspect-ratio:.83; border-top-left-radius:48px; }
+  .caption { left:12px; right:12px; bottom:12px; padding:14px; }.caption p { font-size:20px; }
+  .primary,.secondary { padding-inline:12px; }
+}
+@media(max-width:639px) {
+  .hero { padding:100px 0 36px; }.wrap { padding-inline:20px; }.breadcrumb { margin-bottom:24px; }
+  .grid { grid-template-columns:minmax(0,1fr); gap:32px; }.hero h1 { font-size:clamp(45px,11.4vw,60px); letter-spacing:-2px; }
+  .intro { font-size:14px; }.actions { grid-template-columns:1fr; }.image { aspect-ratio:1.15; border-radius:48px 12px 12px 12px; }
+  .tags { gap:12px; font-size:10px; }.proof>div { padding-inline:12px; }.proof strong { font-size:clamp(20px,5.8vw,26px); letter-spacing:-.8px; }.proof span { font-size:9px; letter-spacing:.3px; }
+}
+@media(max-width:359px) { .tags { gap:8px; } }

@@ -7,7 +7,7 @@ import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/home/Footer";
 import { motion } from "framer-motion";
-import CountUp from "react-countup";
+import CompanyHero from "@/components/companies/CompanyHero";
 import { useRef, useState, useEffect } from "react";
 
 import {
@@ -20,27 +20,13 @@ import {
   CheckCircle2,
   ChevronDown,
   Quote,
-  ArrowUpRight,
+  ShieldCheck,
   ShoppingCart
 } from "lucide-react";
 
 const fadeUp = {
   initial: { opacity: 0, y: 60 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.8 },
-};
-
-const fadeLeft = {
-  initial: { opacity: 0, x: -60 },
-  whileInView: { opacity: 1, x: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.8 },
-};
-
-const fadeRight = {
-  initial: { opacity: 0, x: 60 },
-  whileInView: { opacity: 1, x: 0 },
   viewport: { once: true },
   transition: { duration: 0.8 },
 };
@@ -1018,98 +1004,29 @@ export default function WindowsDoorsPage() {
       `}} />
 
       <main className="bg-white overflow-hidden">
-        {/* HERO */}
-        <section className="relative pt-40 pb-28 overflow-hidden">
-          <div className="absolute inset-0">
-            <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-blue-500/10 blur-[180px]" />
-            <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-cyan-500/10 blur-[180px]" />
-          </div>
-          <div className="relative max-w-7xl mx-auto px-6">
-            <div className="grid lg:grid-cols-2 gap-20 items-center">
-              <motion.div {...fadeLeft}>
-                <h1 className="mt-6 text-5xl md:text-6xl xl:text-7xl font-black text-[#071224] tracking-tight leading-[0.95]">
-                  Engineered <br />
-                  For <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0A2E6F] via-[#1E4ED8] to-indigo-600">
-                    Luxury Living
-                  </span>
-                </h1>
-                <p className="mt-8 text-lg text-slate-600 leading-9 max-w-xl">
-                  Discover premium uPVC, Aluminum, Wooden, WPC and Steel windows &
-                  doors designed for security, comfort and timeless elegance.
-                </p>
-                <div className="mt-10 flex flex-col sm:flex-row sm:flex-nowrap items-stretch sm:items-center gap-3 sm:gap-3.5 py-2.5 px-0.5">
-  {/* Book Consultation */}
-  <Link
-    href="/contact"
-    className="group relative inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-2 rounded-full bg-[#0A2E6F] px-6 sm:px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-[#082559] active:translate-y-0"
-  >
-    <span className="whitespace-nowrap">Book Consultation</span>
-  </Link>
-
-  {/* Explore Collection */}
-  <Link
-    href="#materials"
-    className="group inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 sm:px-7 py-3.5 text-sm font-semibold tracking-wide text-[#0A1A35] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#0A2E6F]/30 hover:bg-slate-50 active:translate-y-0"
-  >
-    <span className="whitespace-nowrap">Explore Collection</span>
-  </Link>
-
-  {/* Explore Products */}
-  <a
-  href="https://shop.simmplyperfect.com/"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Buy Simmply Perfect products online"
-  className="group inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-2 rounded-full border border-[#0A2E6F]/20 bg-blue-50/50 px-6 sm:px-7 py-3.5 text-sm font-semibold tracking-wide text-[#0A2E6F] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#0A2E6F] hover:bg-[#0A2E6F] hover:text-white active:translate-y-0"
->
-  <ShoppingCart
-    size={17}
-    strokeWidth={2.2}
-    className="shrink-0 transition-transform duration-300 ease-out group-hover:scale-105"
-  />
-
-  <span className="whitespace-nowrap">Buy Online</span>
-
-  <ArrowUpRight
-    size={16}
-    strokeWidth={2.2}
-    className="shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-  />
-</a>
-</div>
-              </motion.div>
-              <motion.div {...fadeRight} className="relative">
-                <img
-                  src="/about/hero.jpg"
-                  alt="Luxury Home"
-                  className="w-full rounded-[40px] shadow-[0_40px_120px_rgba(0,0,0,0.15)]"
-                />
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* STATS */}
-        <section className="pb-24">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="grid md:grid-cols-3 gap-8">
-              {stats.map((item) => (
-                <motion.div
-                  key={item.label}
-                  {...fadeUp}
-                  className="bg-white rounded-[32px] p-10 text-center shadow-[0_20px_60px_rgba(0,0,0,0.06)]"
-                >
-                  <h3 className="text-6xl font-black text-[#0A2E6F]">
-                    <CountUp end={item.number} duration={3} decimals={item.decimals ?? 0} />
-                    {item.suffix}
-                  </h3>
-                  <p className="mt-4 text-slate-600">{item.label}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <CompanyHero
+          id="windows-doors"
+          name="Windows & Doors"
+          eyebrow="Simmply Perfect Windows & Doors"
+          title={<>Engineered<br />For<br /><em>Luxury Living</em></>}
+          description="Discover premium uPVC, Aluminum, Wooden, WPC and Steel windows & doors designed for security, comfort and timeless elegance."
+          image={{ src: "/about/hero.jpg", alt: "White-framed windows and a glazed entrance door on a brick home" }}
+          caption={{ title: "Luxury Living", description: "Security, comfort and timeless elegance." }}
+          actions={[
+            { label: "Book Consultation", href: "/contact" },
+            { label: "Explore Collection", href: "#materials" },
+            { label: "Buy Online", href: "https://shop.simmplyperfect.com/", external: true, icon: ShoppingCart },
+          ]}
+          tags={[
+            { label: "uPVC", icon: Ruler },
+            { label: "Aluminum", icon: Factory },
+            { label: "Wood, WPC & Steel", icon: ShieldCheck },
+          ]}
+          statistics={stats.map((item) => ({
+            value: `${item.number.toLocaleString("en-IN", { minimumFractionDigits: item.decimals ?? 0, maximumFractionDigits: item.decimals ?? 0 })}${item.suffix}`,
+            label: item.label,
+          }))}
+        />
 
         {/* MATERIALS */}
         <section id="materials" className="py-32 bg-slate-50 overflow-visible">

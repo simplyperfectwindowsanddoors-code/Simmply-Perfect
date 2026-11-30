@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/home/Footer";
+import CompanyHero from "@/components/companies/CompanyHero";
 import { motion, AnimatePresence, type Transition } from "framer-motion";
 
 import {
@@ -58,14 +59,6 @@ const cardAnimation = {
     duration: 0.7,
     ease: [0.16, 1, 0.3, 1],
   } satisfies Transition,
-};
-
-const floatAnimation = {
-  transition: {
-    duration: 2,
-    repeat: Infinity,
-    ease: "linear" as const // This fixes the TypeScript error
-  }
 };
 
 /* ------------------------------------------------ */
@@ -242,81 +235,25 @@ export default function MetalWorksPage() {
         {/* ========================================= */}
         {/* HERO SECTION */}
         {/* ========================================= */}
-        <section className="relative pt-44 pb-32 bg-gradient-to-b from-slate-50 via-white to-transparent overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:42px_42px]" />
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-100/50 rounded-full blur-[120px] -z-10" />
-          <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-slate-200/50 rounded-full blur-[100px] -z-10" />
-
-          <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
-              
-              <motion.div
-                initial={{ opacity: 0, x: -40 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="relative z-10"
-              >
-                
-
-                <h1 className="mt-8 text-5xl md:text-6xl xl:text-[76px] font-black leading-[1.05] tracking-tight text-[#071224]">
-                  Precision <br />
-                  Metal
-                  <span className="block bg-gradient-to-r from-[#0A2E6F] to-blue-500 text-transparent bg-clip-text mt-2">
-                    Fabrication
-                  </span>
-                </h1>
-
-                <p className="mt-8 text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl">
-                  Simmply Perfect delivers premium architectural metal
-                  fabrication including stainless steel railings, iron
-                  gates, staircase systems, pergolas, safety doors,
-                  window grills and custom structural fabrication.
-                </p>
-
-                <div className="flex flex-wrap gap-4 mt-10">
-                  <Link
-                    href="/contact"
-                    className="group relative overflow-hidden bg-[#0A2E6F] text-white px-8 py-4 rounded-2xl font-bold flex items-center gap-3 shadow-[0_15px_30px_rgba(10,46,111,0.2)] hover:shadow-[0_20px_40px_rgba(10,46,111,0.3)] transition-all duration-300"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
-                    <span>Get Free Quote</span>
-                    <ArrowRight
-                      size={18}
-                      className="group-hover:translate-x-1.5 transition-transform duration-300"
-                    />
-                  </Link>
-
-                  <Link
-                    href="#services"
-                    className="group border border-slate-300 bg-white/80 backdrop-blur-md px-8 py-4 rounded-2xl font-bold text-slate-700 hover:bg-slate-50 hover:border-slate-400 hover:text-slate-900 transition-all duration-300 flex items-center gap-2"
-                  >
-                    Explore Services
-                  </Link>
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-                className="relative lg:h-[650px]"
-              >
-                <div className="absolute inset-0 rounded-[40px] bg-gradient-to-tr from-[#0A2E6F]/20 to-cyan-400/20 blur-3xl transform -rotate-6" />
-                
-                <motion.div {...floatAnimation} className="relative h-full">
-                  <img             
-  src="/metalworks/iron-gates.jpg" 
-  alt="Premium Metal Works and Iron Gates Fabrication" 
-                    className="relative rounded-[40px] h-full w-full object-cover border border-white/50 shadow-[0_40px_100px_rgba(0,0,0,0.1)] z-10 cursor-zoom-in"
-                    onClick={() => setSelectedImage("/metalworks/iron-gates.jpg")}
-                    decoding="async"
-                  />
-                </motion.div>
-              </motion.div>
-
-            </div>
-          </div>
-        </section>
+        <CompanyHero
+          id="metal-works"
+          name="Metal Works"
+          eyebrow="Simmply Perfect Metal Works"
+          title={<>Precision<br />Metal<br /><em>Fabrication</em></>}
+          description="Simmply Perfect delivers premium architectural metal fabrication including stainless steel railings, iron gates, staircase systems, pergolas, safety doors, window grills and custom structural fabrication."
+          image={{ src: "/metalworks/iron-gates.jpg", alt: "Decorative black and gold metal entrance gates" }}
+          caption={{ title: "Precision Metal Fabrication", description: "Premium architectural metal fabrication." }}
+          actions={[
+            { label: "Get Free Quote", href: "/contact" },
+            { label: "Explore Services", href: "#services" },
+          ]}
+          tags={[
+            { label: "Railings & gates", icon: ShieldCheck },
+            { label: "Pergolas", icon: Layers3 },
+            { label: "Custom fabrication", icon: Factory },
+          ]}
+          onImageClick={() => setSelectedImage("/metalworks/iron-gates.jpg")}
+        />
 
         {/* ========================================= */}
         {/* ABOUT DIVISION */}
