@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Loader2, Minus, Plus } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, ExternalLink, Loader2, Minus, Plus, ScanLine } from "lucide-react";
+import readerStyles from "./PdfReader.module.css";
 import type { PDFDocumentProxy, PDFDocumentLoadingTask, PDFPageProxy, RenderTask } from "pdfjs-dist";
 
 interface PdfViewerProps {
@@ -9,10 +10,11 @@ interface PdfViewerProps {
   title: string;
   className?: string;
   deferPageFetch?: boolean;
+  variant?: "default" | "reader";
 }
 
 /** Scrollable pages work without a browser PDF plug-in, including on mobile. */
-export default function PdfViewer({ src, title, className = "", deferPageFetch = false }: PdfViewerProps) {
+export default function PdfViewer({ src, title, className = "", deferPageFetch = false, variant = "default" }: PdfViewerProps) {
   const container = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -29,7 +31,7 @@ export default function PdfViewer({ src, title, className = "", deferPageFetch =
 
   return (
     <div ref={container} className={`flex min-h-0 min-w-0 flex-col overflow-hidden bg-slate-100 ${className}`}>
-      {visible ? <PdfDocument key={src} src={src} title={title} deferPageFetch={deferPageFetch} /> : (
+      {visible ? <PdfDocument key={src} src={src} title={title} deferPageFetch={deferPageFetch} variant={variant} /> : (
         <div role="status" className="flex min-h-40 flex-1 items-center justify-center gap-2 p-6 text-sm text-slate-500">
           <FileLoading /> Preparing catalogue
         </div>
@@ -42,12 +44,55 @@ function FileLoading() {
   return <Loader2 aria-hidden="true" size={18} className="shrink-0 animate-spin" />;
 }
 
-function PdfDocument({ src, title, deferPageFetch }: Pick<PdfViewerProps, "src" | "title" | "deferPageFetch">) {
+function PdfDocument({ src, title, deferPageFetch, variant }: Pick<PdfViewerProps, "src" | "title" | "deferPageFetch" | "variant">) {
   const scrollArea = useRef<HTMLDivElement>(null);
   const [document, setDocument] = useState<{ pdf: PDFDocumentProxy; aspectRatio: number } | null>(null);
   const [error, setError] = useState(false);
   const [width, setWidth] = useState(0);
   const [zoom, setZoom] = useState(1);
+  const [currentPage, setCurrentPage] = useState(1);
+  const currentPageRef = useRef(1);
+  const pageInput = useRef<HTMLInputElement>(null);
+  const reader = variant === "reader";
+
+  const goToPage = (requested: number) => {
+    if (!document || !scrollArea.current || !Number.isFinite(requested)) return;
+    const number = Math.max(1, Math.min(document.pdf.numPages, Math.round(requested)));
+    const target = scrollArea.current.querySelector<HTMLElement>(`[data-pdf-page="${number}"]`);
+    if (!target) return;
+    const top = scrollArea.current.scrollTop + target.getBoundingClientRect().top - scrollArea.current.getBoundingClientRect().top - 12;
+    scrollArea.current.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+    setCurrentPage(number);
+    currentPageRef.current = number;
+    if (pageInput.current) pageInput.current.value = String(number);
+  };
+
+  useEffect(() => {
+    const area = scrollArea.current;
+    if (!reader || !document || !area) return;
+    const visible = new Map<number, number>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) visible.set(Number((entry.target as HTMLElement).dataset.pdfPage), entry.isIntersecting ? entry.intersectionRect.height : 0);
+      const page = [...visible.entries()].sort((a, b) => b[1] - a[1])[0];
+      if (!page || page[1] <= 0) return;
+      setCurrentPage(page[0]);
+      currentPageRef.current = page[0];
+      const input = pageInput.current;
+      if (input && input.ownerDocument.activeElement !== input) input.value = String(page[0]);
+    }, { root: area, threshold: [0, 0.25, 0.5, 0.75, 1] });
+    area.querySelectorAll("[data-pdf-page]").forEach((page) => observer.observe(page));
+    return () => observer.disconnect();
+  }, [reader, document]);
+
+  // Keep the same page when expanding, rotating the device or changing zoom.
+  useLayoutEffect(() => {
+    const area = scrollArea.current;
+    if (!reader || !document || !area || !width) return;
+    const page = area.querySelector<HTMLElement>(`[data-pdf-page="${currentPageRef.current}"]`);
+    if (!page) return;
+    const top = area.scrollTop + page.getBoundingClientRect().top - area.getBoundingClientRect().top - 12;
+    area.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+  }, [reader, document, width, zoom]);
 
   useEffect(() => {
     let cancelled = false;
@@ -94,7 +139,23 @@ function PdfDocument({ src, title, deferPageFetch }: Pick<PdfViewerProps, "src" 
 
   return (
     <>
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-2 text-xs text-slate-600 [@media(max-height:500px)]:py-1">
+      {reader ? <div className={readerStyles.toolbar}>
+        <div className={readerStyles.navigation}>
+          <button type="button" className={readerStyles.button} aria-label="Previous PDF page" disabled={!document || currentPage <= 1} onClick={() => goToPage(currentPage - 1)}><ChevronLeft size={16} aria-hidden="true" /></button>
+          <form className={readerStyles.pageForm} onSubmit={(event) => { event.preventDefault(); goToPage(Number(pageInput.current?.value)); }}>
+            <label><span className={readerStyles.pageLabel}>Page</span> <input ref={pageInput} type="number" min={1} max={document?.pdf.numPages || 1} defaultValue="1" disabled={!document} aria-label="Go to PDF page" /></label>
+            <span>of {document?.pdf.numPages || "—"}</span><button type="submit" className={readerStyles.button} disabled={!document}>Go</button>
+          </form>
+          <button type="button" className={readerStyles.button} aria-label="Next PDF page" disabled={!document || currentPage >= document.pdf.numPages} onClick={() => goToPage(currentPage + 1)}><ChevronRight size={16} aria-hidden="true" /></button>
+        </div>
+        <div className={readerStyles.zoom}>
+          <button type="button" className={readerStyles.button} aria-label="Zoom out catalogue" disabled={zoom <= 1} onClick={() => setZoom((value) => Math.max(1, value - 0.25))}><Minus size={15} aria-hidden="true" /></button>
+          <span className={readerStyles.zoomValue}>{Math.round(zoom * 100)}%</span>
+          <button type="button" className={readerStyles.button} aria-label="Zoom in catalogue" disabled={zoom >= 2} onClick={() => setZoom((value) => Math.min(2, value + 0.25))}><Plus size={15} aria-hidden="true" /></button>
+          <button type="button" className={readerStyles.button} onClick={() => setZoom(1)} aria-label="Fit PDF to width"><ScanLine size={15} aria-hidden="true" /><span className={readerStyles.fitLabel}>Fit width</span></button>
+        </div>
+        <span className={readerStyles.status} role="status">{error ? "Preview unavailable" : document ? "Scroll to explore" : "Loading catalogue…"}</span>
+      </div> : <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-2 text-xs text-slate-600 [@media(max-height:500px)]:py-1">
         <span role="status">{document ? `${document.pdf.numPages} pages · Scroll to browse` : error ? "Preview unavailable" : "Loading catalogue…"}</span>
         <div className="flex items-center gap-1">
           <button type="button" aria-label="Zoom out catalogue" disabled={zoom <= 1} onClick={() => setZoom((value) => Math.max(1, value - 0.25))} className="flex h-9 w-9 items-center justify-center rounded-lg text-[#0A2E6F] hover:bg-blue-50 disabled:opacity-30">
@@ -108,8 +169,8 @@ function PdfDocument({ src, title, deferPageFetch }: Pick<PdfViewerProps, "src" 
             Open PDF <ExternalLink size={14} aria-hidden="true" />
           </a>
         </div>
-      </div>
-      <div ref={scrollArea} role="region" aria-label={`${title}, scrollable catalogue pages`} tabIndex={0} className="min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain p-3 [scrollbar-gutter:stable] [-webkit-overflow-scrolling:touch] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A2E6F]">
+      </div>}
+      <div ref={scrollArea} role="region" aria-label={`${title}, scrollable catalogue pages`} tabIndex={0} className={`min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain p-3 [scrollbar-gutter:stable] [-webkit-overflow-scrolling:touch] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A2E6F] ${reader ? readerStyles.pages : ""}`}>
         {error ? (
           <div role="alert" className="p-6 text-center text-sm leading-7 text-slate-600">
             This catalogue could not be previewed. You can still{" "}
@@ -195,7 +256,7 @@ function PdfPage({ pdf, number, width, aspectRatio, root, src }: {
   }, [nearby, number, pdf, width]);
 
   return (
-    <figure ref={figure} aria-label={`Catalogue page ${number} of ${pdf.numPages}`}>
+    <figure ref={figure} data-pdf-page={number} aria-label={`Catalogue page ${number} of ${pdf.numPages}`}>
       <div className="relative overflow-hidden bg-white shadow-sm" style={{ aspectRatio: ratio }}>
         {nearby && <canvas ref={canvas} role="img" aria-label={`Catalogue page ${number}`} className="block h-full w-full" />}
         {error && <a href={`${src}#page=${number}`} target="_blank" rel="noopener noreferrer" className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-[#0A2E6F] underline">Open page {number} in the original PDF</a>}

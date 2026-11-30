@@ -42,3 +42,12 @@ No TV Unit, Shoe Rack, Kitchen, bedroom/children's cupboard, wall-panel, roof-pa
 - Runtime checker: all 14 page URLs, metadata, canonical/social tags, JSON-LD, sitemap, robots, API headers, five new PDF MIME types and HTTP byte-range support passed. No live submissions or payments were made.
 
 Remaining work is the missing catalogue content above and the site's existing image/accessibility warnings outside this scope. Field Core Web Vitals and Hostinger delivery should be checked after deployment; local verification is not a promise about search rankings.
+
+
+## Review, statistics and PDF-reader refinements
+
+- Client reviews now use a compact continuous carousel. Desktop cards measure about 202px tall, with a smaller quote layout and no visible scrollbar. Auto-scrolling pauses on hover, keyboard focus and touch interaction, and stops off-screen, in hidden tabs or for reduced-motion preferences. A pause/resume button remains available; repeated copies are hidden from assistive technology. Review wording and names are unchanged.
+- Hero statistics use the existing Geist family, tabular numerals, consistent separators and responsive sizing. The original values (1,200+, 10+, 98.20%) are unchanged and fit all eight checked widths.
+- The Interiors PDF preview is now a full-width document workspace with a compact header, Open PDF / Download actions, catalogue switching, page-number entry, previous/next page buttons, zoom and fit-to-width. Expanded reading mode fits the mobile viewport above floating site controls, locks background scrolling, traps keyboard focus and supports Escape. The same page remains selected when zooming, expanding or rotating.
+- The enhanced reader is opt-in through a variant prop. The Hardwares/default reader keeps its existing appearance and behavior, verified by a browser regression check. PDF files, other pages, navigation, APIs and business forms are unchanged.
+- Verification: production build, four existing tests, full lint (zero errors, 64 existing warnings), runtime route/SEO/PDF checks, responsive layouts, review playback controls, PDF navigation/zoom/switching and expanded mobile reading all pass. Standalone TypeScript checking also passes after the build's generated types are available.

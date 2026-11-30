@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronRight, FileText, House, Layers, LayoutGrid, Monitor, Paintbrush, Phone, Quote, Store } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronRight, FileText, House, Layers, LayoutGrid, Monitor, Paintbrush, Phone, Store } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/home/Footer";
 import CatalogueExplorer from "@/components/interiors/CatalogueExplorer";
 import InteriorDesignGallery from "@/components/interiors/InteriorDesignGallery";
+import ClientReviews from "@/components/interiors/ClientReviews";
 import styles from "@/components/interiors/Interiors.module.css";
-import { commercialInteriors, faqData, interiorCatalogues, interiorFinishes, residentialDesigns, reviewsData } from "@/data/interiors";
+import { commercialInteriors, faqData, interiorCatalogues, interiorFinishes, residentialDesigns } from "@/data/interiors";
 
 export default function InteriorsPage() {
   return (
@@ -94,9 +95,9 @@ export default function InteriorsPage() {
           <div className={styles.faqGrid}>{faqData.map((faq) => <details key={faq.q} className={styles.faq}><summary>{faq.q}</summary><p>{faq.a}</p></details>)}</div>
         </div></section>
 
-        <section className={`${styles.section} ${styles.soft}`} aria-labelledby="reviews-title"><div className={styles.wrap}>
+        <section className={`${styles.section} ${styles.soft} ${styles.reviewsSection}`} aria-labelledby="reviews-title"><div className={styles.wrap}>
           <div className={styles.sectionHead}><div><p className={styles.eyebrow}>From our clients</p><h2 id="reviews-title" className={styles.title}>The spaces. The people.</h2></div><p className={styles.headNote}>Browse client experiences with our interior design and execution work.</p></div>
-          <div className={styles.reviews} role="region" aria-label="Client experiences, scroll for more" tabIndex={0}>{reviewsData.map((review) => <figure key={review.name} className={styles.review}><Quote size={22} color="#0a2e6f" aria-hidden="true" /><blockquote>{review.review}</blockquote><figcaption><p>{review.name}</p><span>{review.role}</span></figcaption></figure>)}</div>
+          <ClientReviews />
         </div></section>
 
         <section className={styles.section}><div className={styles.wrap}><div className={styles.cta}>

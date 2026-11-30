@@ -137,3 +137,64 @@
 @media(max-width:359px) { .catalogues { grid-template-columns:1fr; }.book { aspect-ratio:1.15; }.hero .actions { display:grid; }.heroTags { gap:8px; } }
 @media(max-width:639px) { .hero .actions { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce) { .bookImage,.roomPhoto img { transition:none; } }
+
+/* Interiors statistics use the same clean type family as the navigation. */
+.proof { gap:0; max-width:620px; }
+.proof>div { padding:0 24px; border-left:1px solid #d6e0ee; }
+.proof>div:first-child { padding-left:0; border-left:0; }
+.proof strong { font:650 32px/1.15 var(--font-geist-sans),sans-serif; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
+.proof span { margin-top:9px; font-size:10px; font-weight:600; letter-spacing:.7px; text-transform:uppercase; line-height:1.6; }
+
+/* Compact continuous reviews; native scrolling remains available. */
+.reviewsSection { padding-block:56px; }
+.reviewControls { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; color:#64748b; font-size:11px; }
+.reviewControls button { display:inline-flex; gap:6px; align-items:center; min-height:36px; padding:6px 10px; border:1px solid #dce4ef; border-radius:7px; color:#0a2e6f; background:#fff; font-size:11px; cursor:pointer; }
+.reviews { position:relative; gap:16px; padding:0 0 4px; scroll-snap-type:none; scrollbar-width:none; scroll-behavior:auto; }
+.reviews::-webkit-scrollbar { display:none; }
+.review { flex:0 0 clamp(280px,30vw,360px); display:grid; grid-template-columns:18px minmax(0,1fr); gap:0 12px; align-content:start; padding:20px; border-radius:12px; }
+.reviewQuote { color:#0a2e6f; margin-top:4px; }
+.review blockquote { grid-column:2; font:400 15.5px/1.65 Georgia,serif; }
+.review figcaption { grid-column:2; align-self:end; margin-top:16px; }
+.review p { margin:0 0 3px; font-size:11px; font-weight:700; }
+.review span { font-size:10px; }
+.reviews:focus-visible { outline:3px solid #7da2da; outline-offset:4px; }
+
+/* A single document workspace, with optional expanded reading mode. */
+.preview { display:block; padding:0; overflow:hidden; margin-top:32px; border:1px solid #d9e2ee; border-radius:16px; box-shadow:0 8px 28px #152d5010; background:#fff; }
+.previewHeader { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px 24px; }
+.previewIdentity { display:flex; gap:14px; align-items:center; min-width:0; }
+.documentIcon { display:grid; place-items:center; width:46px; height:54px; border:1px solid #d8e3f4; border-radius:9px; background:#edf3fc; color:#0a2e6f; flex-shrink:0; }
+.previewKicker { color:#6b7b92; font-size:9px; font-weight:700; letter-spacing:1.6px; margin-bottom:5px; }
+.previewIdentity h3 { font:650 18px/1.4 var(--font-geist-sans),sans-serif; color:#10213a; }
+.previewIdentity h3:focus { outline:none; }
+.previewMeta { display:block; margin-top:4px; font-size:11px; color:#6b7b92; }
+.previewTools { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.previewOpen,.previewDownload,.previewToolButton { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:10px 14px; border:1px solid #d8e2ef; border-radius:8px; font:600 12px var(--font-geist-sans),sans-serif; cursor:pointer; }
+.previewOpen { color:#fff; border-color:#0a2e6f; background:#0a2e6f; }
+.previewDownload,.previewToolButton { color:#0a2e6f; background:#fff; }
+.previewToolButton { width:42px; padding:0; }
+.previewNavigation { display:flex; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid #e4eaf2; border-bottom:1px solid #e4eaf2; padding:10px 24px; background:#fff; color:#66768d; font-size:11px; }
+.previewNavigation label { font-weight:600; }
+.previewNavigation select { width:auto; max-width:220px; min-height:36px; border:1px solid #dce4ef; border-radius:7px; padding:5px 28px 5px 10px; color:#0a2e6f; background:#f8fafc; font:600 11px var(--font-geist-sans),sans-serif; }
+.previewNavigation>span { margin-left:auto; font-size:10px; }
+.viewer { height:min(80svh,920px); min-height:520px; border:0; border-radius:0; }
+.previewBackdrop { position:fixed; inset:0; z-index:1600; background:#071224b8; cursor:default; }
+.previewBackdrop:hover,.previewBackdrop:active { transform:none; }
+.previewExpanded { position:fixed; inset:20px; z-index:1601; display:flex; flex-direction:column; max-width:1440px; margin:0 auto; box-shadow:0 24px 90px #0004; }
+.previewExpanded .viewer { flex:1; height:auto; min-height:0; }
+@media(max-width:1050px) { .previewHeader { flex-wrap:wrap; }.previewTools { margin-left:auto; }.previewNavigation>span { display:none; } }
+@media(max-width:639px) {
+  .proof>div { padding-inline:12px; }.proof strong { font-size:26px; letter-spacing:-.8px; }.proof span { font-size:9px; letter-spacing:.3px; }
+  .reviewsSection { padding-block:40px; }.review { flex-basis:88%; padding:18px; gap:0 10px; }.review blockquote { font-size:15px; }
+  .previewHeader { padding:16px; gap:16px; }.previewIdentity { gap:10px; }.documentIcon { width:38px; height:46px; }.previewIdentity h3 { font-size:16px; }.previewMeta { font-size:10px; }
+  .previewTools { display:grid; grid-template-columns:1fr 1fr 42px 42px; width:100%; gap:6px; margin:0; }.previewOpen,.previewDownload { padding:10px 8px; font-size:11px; min-height:42px; }.previewOpen svg,.previewDownload svg { display:none; }
+  .previewNavigation { padding:8px 16px; }.previewNavigation select { flex:1; max-width:none; min-width:0; }
+  .viewer { height:72svh; min-height:380px; }.previewExpanded { inset:8px; border-radius:12px; }.previewExpanded .viewer { min-height:0; }
+}
+.review { grid-template-rows:1fr auto; }
+@media(max-width:639px) {
+  .proof strong { font-size:clamp(20px,5.8vw,26px); }
+  .previewOpen,.previewDownload,.previewToolButton { min-height:44px; }
+  .previewToolButton { width:44px; }
+  .previewTools { grid-template-columns:1fr 1fr 44px 44px; }
+}

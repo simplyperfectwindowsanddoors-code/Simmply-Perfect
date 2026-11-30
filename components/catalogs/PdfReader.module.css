@@ -1,0 +1,18 @@
+.toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:10px 20px; border-bottom:1px solid #dce3ee; background:#f8fafc; color:#42516b; font:500 12px/1.4 var(--font-geist-sans),sans-serif; }
+.navigation,.zoom,.pageForm { display:flex; align-items:center; gap:6px; }
+.button { display:inline-flex; justify-content:center; align-items:center; gap:7px; height:36px; min-width:36px; padding:0 8px; border:1px solid #dce3ee; border-radius:7px; background:#fff; color:#0a2e6f; cursor:pointer; }
+.button:hover { background:#edf3fc; transform:none; }
+.button:disabled { opacity:.35; cursor:default; }
+.pageForm { gap:8px; margin-inline:4px; white-space:nowrap; }
+.pageForm input { width:48px; height:34px; padding:4px; text-align:center; border:1px solid #c8d4e5; border-radius:6px; background:#fff; color:#0a2e6f; font:600 12px var(--font-geist-sans),sans-serif; font-variant-numeric:tabular-nums; }
+.pageForm input::-webkit-inner-spin-button,.pageForm input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+.pageForm input:focus { transform:none; }
+.zoomValue { min-width:42px; text-align:center; font-variant-numeric:tabular-nums; font-size:11px; }
+.fitLabel { font-size:11px; }
+.status { font-size:11px; color:#64748b; }
+.pages { background:#e9eef5; scrollbar-color:#8499b6 #e9eef5; }
+.pages figure>div { box-shadow:0 3px 18px #172a4b1c; border-radius:2px; }
+.pages figcaption { color:#64748b; font:500 10px var(--font-geist-sans),sans-serif; padding:4px 0 12px; }
+.toolbar button:focus-visible,.pageForm input:focus-visible { outline:3px solid #7da2da; outline-offset:2px; }
+@media(max-width:639px) { .toolbar { gap:8px; padding:8px 10px; }.navigation { flex:1 0 100%; justify-content:center; }.zoom { margin-inline:auto; }.status { display:none; }.button { min-height:44px; height:44px; min-width:44px; }.pageForm { font-size:11px; gap:7px; }.pageForm input { min-height:44px; height:44px; }.pages { padding:12px 8px; } }
+@media(max-width:359px) { .pageLabel { display:none; } }
