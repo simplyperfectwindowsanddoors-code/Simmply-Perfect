@@ -86,3 +86,32 @@ The 38 existing lint errors were resolved without changing runtime behavior: JSX
 The follow-up touches app/about/page.tsx, app/api/contact/route.ts, app/api/quotes/route.ts, app/book-service/page.tsx, app/interiors/page.tsx, app/metal-works/page.tsx, app/renovation/page.tsx, app/windows-doors/page.tsx, components/careers/JobApplicationForm.tsx, components/home/Footer.tsx, components/home/Services.tsx, components/layout/Navbar.tsx and components/ui/Testimonials.tsx. TypeScript compilation of all 13 affected files, with comments removed, produces byte-identical JavaScript before and after the cleanup, including both API handlers. Requests, responses, submissions and business logic are unchanged.
 
 Full lint now passes with **zero errors and 73 existing warnings**, principally image optimization and unused-value notices. TypeScript checking, all four tests, the source SEO audit and npm security audit pass; npm reports zero known vulnerabilities. The hero video now has equal phone margins, its native aspect ratio and an unclipped image. No environment files or generated PDF.js/build assets are included in the commit.
+
+## Dependency advisory remediation — 2026-12-01
+
+The latest Hostinger screenshot lists one cross-spawn finding and three flatted findings. Both packages are development dependencies of ESLint, with no direct use in the application, API handlers or browser code.
+
+| Package | Previous lockfile | Patched lockfile | Verified remediation |
+| --- | --- | --- | --- |
+| cross-spawn | 7.0.6 | 7.1.2 | CVE-2026-137199 / GHSA-ghv9-86vm-4v8m is fixed from 7.1.0. Version 7.1.2 also fixes the subsequent Windows batch-file PATH regression. |
+| flatted | 3.4.2 | 3.5.0 | Fixes GHSA-362p-2g6x-jgj9, GHSA-2pmx-fqfh-7m9p and GHSA-rpvg-j7px-h4mj: raw-literal nesting recursion and malformed reference handling. |
+
+The existing parent ranges (`^7.0.6` and `^3.2.9`) accept these releases. Only the two lockfile package records changed; direct dependencies, overrides and package.json are preserved. Registry tarball integrity values were verified and a clean `npm ci` succeeded. No forced major upgrade or advisory exclusion was used.
+
+Added `tests/toolchain-security.test.mjs` with four checks against the actual packages resolved through ESLint: deep literal nesting and malformed references, cyclic/shared-value identity, persistent lint-cache save/reload/invalidation, and literal subprocess arguments plus missing-command errors. The four existing React, glob and in-memory mail/PDF compatibility tests also pass. No real email, booking, payment or form submission was made. macOS subprocess tests verify compatibility; they do not exercise Windows batch execution. Windows remediation is established by the installed patched version and upstream advisory.
+
+Validation completed:
+
+- Clean production build: Next.js 16.4.6 / Node.js 22.22.3, TypeScript and all existing routes passed.
+- Full lint: zero errors and 60 existing warnings.
+- Eight automated tests: passed.
+- Full and production-only npm audits: zero reported findings. The initial npm audit also reported zero despite the newly published upstream advisories, so the screenshot findings were verified independently against vendor advisories and exact installed versions.
+- Read-only runtime checks: 14 pages, 13 sitemap entries, robots, metadata/JSON-LD, security headers, six API policies and media/PDF assets passed.
+- Browser checks: 390px and 1440px homepage video playback, native mobile menu opening, Escape dismissal and scroll restoration passed. All five Interiors PDFs rendered their first and last pages; the Hardwares PDF rendered successfully. No worker or browser exceptions were observed.
+- Git review: application components, APIs, forms, styles, public assets and business data have no source changes in this patch. Field Core Web Vitals and live SMTP delivery were not measured.
+
+The Hostinger "21 fixes ready" banner refers to the older [PR #1](https://github.com/simplyperfectwindowsanddoors-code/Simmply-Perfect/pull/1). It proposes Next.js 16.3.8 and Nodemailer ^9.1.1, whereas main already uses 16.4.6 and 10.6.1. It also contains no lockfile update. It was closed as superseded without merging or deleting its branch, preventing an accidental downgrade. The new dependency fixes are published directly to the current main branch.
+
+Deploy the updated main commit in the existing Hostinger project with a fresh lockfile install, rebuild/restart the application, then rerun Hostinger's vulnerability scan. The repository push does not establish that Hostinger has deployed it. Known dependency checks do not certify hosting/OS security or the absence of all future vulnerabilities. Existing PDF dependency deprecation warnings were not treated as advisory findings or changed speculatively.
+
+Upstream references: [cross-spawn advisory](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m), [cross-spawn 7.1.2 release](https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.2), [flatted 3.5.0 release](https://github.com/WebReflection/flatted/releases/tag/v3.5.0), [flatted security advisories](https://github.com/WebReflection/flatted/security/advisories).
