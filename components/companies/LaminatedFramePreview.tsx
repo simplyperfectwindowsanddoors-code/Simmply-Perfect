@@ -29,7 +29,7 @@ export default function LaminatedFramePreview({ name, image, imageClassName }: {
 
   const measure = useCallback(() => {
     const element = photo.current;
-    if (!element?.naturalWidth || !trigger.current) return null;
+    if (!element?.naturalWidth || !trigger.current?.getClientRects().length) return null;
     const bounds = element.getBoundingClientRect();
     const css = getComputedStyle(element);
     const left = parseFloat(css.paddingLeft), right = parseFloat(css.paddingRight);
@@ -121,42 +121,44 @@ export default function LaminatedFramePreview({ name, image, imageClassName }: {
 
   return (
     <>
-      <button
-        ref={trigger}
-        type="button"
-        className={styles.trigger}
-        aria-label={`Inspect ${name} frame finish`}
-        aria-pressed={pinned}
-        aria-describedby={open ? id : "laminated-colour-zoom-hint"}
-        onPointerEnter={() => { dismissed.current = false; }}
-        onPointerMove={(event) => {
-          if (event.pointerType === "touch" || dismissed.current) return;
-          const geometry = measure();
-          if (!geometry) return;
-          const u = (event.clientX - geometry.left) / geometry.width, v = (event.clientY - geometry.top) / geometry.height;
-          const border = u >= 0.01 && u <= 0.99 && v >= 0.005 && v <= 0.995 && !(u > 0.13 && u < 0.87 && v > 0.10 && v < 0.91);
-          if (border) show(point(u, v, geometry));
-          else if (!pinned) setOpen(false);
-        }}
-        onPointerLeave={() => { dismissed.current = false; if (!pinned) setOpen(false); }}
-        onFocus={() => { if (!open) focusEdge(); }}
-        onBlur={dismiss}
-        onClick={() => {
-          if (pinned) dismiss();
-          else { if (!open) focusEdge(); setPinned(true); }
-        }}
-        onKeyDown={(event) => {
-          const edges: Record<string, FrameEdge> = { ArrowUp: "top", ArrowDown: "bottom", ArrowLeft: "left", ArrowRight: "right" };
-          if (edges[event.key]) { event.preventDefault(); focusEdge(edges[event.key]); }
-        }}
-      >
+      <div className={styles.preview}>
         <picture>
           <source media="(max-width: 639px)" srcSet={`/windows-doors/frame-colours/detail/${image}.webp`} type="image/webp" />
           <Image ref={photo} src={src} alt={`${name} finish on a window frame`} fill sizes="(min-width: 1024px) 230px, (min-width: 640px) 30vw, 148px" className={imageClassName} onLoad={() => { if (document.activeElement === trigger.current) focusEdge(); }} />
         </picture>
-        {open && <span ref={marker} className={styles.marker} aria-hidden="true" />}
-        <span className={styles.zoomBadge} aria-hidden="true"><ZoomIn size={15} /></span>
-      </button>
+        <button
+          ref={trigger}
+          type="button"
+          className={styles.trigger}
+          aria-label={`Inspect ${name} frame finish`}
+          aria-pressed={pinned}
+          aria-describedby={open ? id : "laminated-colour-zoom-hint"}
+          onPointerEnter={() => { dismissed.current = false; }}
+          onPointerMove={(event) => {
+            if (event.pointerType === "touch" || dismissed.current) return;
+            const geometry = measure();
+            if (!geometry) return;
+            const u = (event.clientX - geometry.left) / geometry.width, v = (event.clientY - geometry.top) / geometry.height;
+            const border = u >= 0.01 && u <= 0.99 && v >= 0.005 && v <= 0.995 && !(u > 0.13 && u < 0.87 && v > 0.10 && v < 0.91);
+            if (border) show(point(u, v, geometry));
+            else if (!pinned) setOpen(false);
+          }}
+          onPointerLeave={() => { dismissed.current = false; if (!pinned) setOpen(false); }}
+          onFocus={() => { if (!open) focusEdge(); }}
+          onBlur={dismiss}
+          onClick={() => {
+            if (pinned) dismiss();
+            else { if (!open) focusEdge(); setPinned(true); }
+          }}
+          onKeyDown={(event) => {
+            const edges: Record<string, FrameEdge> = { ArrowUp: "top", ArrowDown: "bottom", ArrowLeft: "left", ArrowRight: "right" };
+            if (edges[event.key]) { event.preventDefault(); focusEdge(edges[event.key]); }
+          }}
+        >
+          {open && <span ref={marker} className={styles.marker} aria-hidden="true" />}
+          <span className={styles.zoomBadge} aria-hidden="true"><ZoomIn size={15} /></span>
+        </button>
+      </div>
       {open && createPortal(
         <div ref={popup} id={id} role="tooltip" className={styles.popup}>
           <div className={styles.header}><strong>{name}</strong><span>Finish close-up</span></div>
