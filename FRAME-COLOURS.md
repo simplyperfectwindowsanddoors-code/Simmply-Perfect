@@ -2,7 +2,7 @@
 
 Added two scoped, responsive colour sections after Materials. Solid is first, with White, Brown, Gun Metal Grey and Black. Laminated follows with Walnut, Golden Oak, Red Oak, Gun Metal Grey and Jet Black. The original hero JSX is unchanged; existing page sections, data, forms, metadata and business integrations are untouched.
 
-The implementation is in `components/companies/FrameColours.tsx` and its CSS module, imported once by `app/windows-doors/page.tsx`. Both groups share their headings, card styling and contact link. Solid uses an automatically scrolling strip. Laminated uses five columns on desktop, three on tablet and compact full-width rows on mobile, with the frame on the left and its name and inspection hint on the right. Images use `next/image` with reserved dimensions and lazy loading.
+The implementation is in `components/companies/FrameColours.tsx` and its CSS module, imported once by `app/windows-doors/page.tsx`. Both groups share their headings, card styling and contact link. Solid uses an automatically scrolling strip. Laminated uses five columns on desktop, three on tablet and compact full-width rows on mobile, with a rounded corner close-up on the left and its name and inspection hint on the right. Images use `next/image` with reserved dimensions and lazy loading.
 
 Solid samples use lightweight CSS fills selected visually from the supplied reference, without claiming pixel-exact or physical-colour matching. White has a subtle visible border. All samples have visible names; decorative fills and repeated carousel copies are hidden from assistive technology. Sections have distinct IDs and named lists. The carousel uses the existing visible-animation hook without new dependencies.
 
@@ -49,7 +49,7 @@ Hostinger must deploy the updated main branch before the changes appear on the l
 
 `SolidColourCarousel.tsx` scrolls at 60 pixels per second, matching the existing Windows & Doors collection strips. Three repeated groups fill the viewport while wrapping at the measured group boundary. Hover and keyboard focus pause movement; mouse dragging, native mobile swiping and keyboard scrolling remain available. Gesture timing resumes autoplay after interaction. The shared hook stops work when offscreen, in a hidden tab or when reduced motion is requested. Timer cleanup is independent of measurement updates, avoiding an unintended permanent pause after a parent render.
 
-Below 640px, laminated cards use a 112px frame preview beside the finish name, inspection hint and 8× detail label. Every finish has the same full-width alignment; the desktop/tablet grids are preserved. Image `sizes` now matches the mobile preview width to avoid requesting unnecessarily large thumbnails. The existing magnifier, colour names, sample values and image assets are retained. No hero, form, API, metadata or unrelated section was edited.
+Below 640px, laminated cards use a responsive preview column beside the finish name and inspection hints. Every finish has the same full-width alignment; the desktop/tablet grids are preserved. The existing magnifier, colour names, sample values and image assets are retained. No hero, form, API, metadata or unrelated section was edited.
 
 Validation for this update:
 
@@ -58,3 +58,11 @@ Validation for this update:
 - Measured autoplay moved 66px in 1.1 seconds. Hover/focus pause, mouse dragging, native mobile swiping with resumed autoplay, keyboard scrolling, loop wrapping, reduced-motion handling and offscreen suspension passed.
 - All five laminated finishes passed desktop border inspection, keyboard controls and viewport-bound checks. A fresh mobile touch session passed magnifier open/toggle, outside dismissal and scroll dismissal. No browser exceptions were observed.
 - Runtime checks passed for all 14 pages, 13 sitemap entries, metadata, robots, API policies and media/PDF assets. Desktop/mobile screenshots were inspected.
+
+## Mobile corner close-ups
+
+Mobile laminated cards now display rounded square close-ups of each frame's upper-right corner, following the requested reference framing. A native `picture` source selects the existing detail WebP below 640px, and CSS crops it at 4× scale without changing the original asset. The preview column scales from 112px to 148px. Desktop and tablet retain the original full-frame images and layout. No new or generated imagery was added.
+
+Magnifier measurement now accounts for cover/contain scaling and image position. Mobile tap and arrow-key samples remain within the visible corner; desktop samples still inspect the four full-frame edges. Mobile instructions describe corner inspection. The mobile popup adds 2× magnification above the existing 4× crop to avoid over-enlarging source texture; desktop retains 8× magnification. The displayed zoom label and accessible image description match the current mode. Lazy loading, the existing colour names and all other sections are preserved.
+
+Production build and TypeScript compilation passed; lint remains at zero errors and 60 existing warnings. Browser checks passed at 320, 375, 390, 414, 639, 640, 768, 1024, 1280 and 1440px: correct responsive image source, rounded square mobile crops, original desktop images, no page overflow, aligned sample markers, keyboard controls and viewport-bounded magnification. A native touch session passed opening/toggling, outside dismissal and scroll dismissal. All five desktop finishes passed edge inspection and deferred detail loading. No browser exceptions were observed. Runtime checks passed for all 14 pages, 13 sitemap entries, robots, metadata, API policies and media/PDF assets. Mobile and desktop screenshots were inspected.

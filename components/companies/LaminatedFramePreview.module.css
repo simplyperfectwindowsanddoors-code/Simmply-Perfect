@@ -12,3 +12,8 @@
 .footer { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:42px; margin:0; color:#0a2e6f; font-size:10px; font-weight:600; }
 .footer span { max-width:170px; color:#64748b; font-size:9px; font-weight:400; text-align:right; line-height:1.4; }
 @media(pointer:coarse) { .zoomBadge { width:30px; height:30px; } }
+@media(max-width:639px) {
+  .trigger { inset:50% auto auto 50%; width:calc(100% - 24px); height:auto; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:16px; overflow:hidden; }
+  .trigger:hover,.trigger:active { transform:translate(-50%,-50%); }
+  .zoomBadge { right:6px; bottom:6px; }
+}

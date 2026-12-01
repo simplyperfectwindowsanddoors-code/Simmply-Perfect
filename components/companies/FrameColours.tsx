@@ -58,7 +58,7 @@ function ColourCollection({ id, title, description, finishes, solid = false }: {
           </div>
           <Link href="/contact" className={styles.contact}>Discuss frame colours</Link>
         </div>
-        {!solid && <p id="laminated-colour-zoom-hint" className={styles.zoomHint}>Hover over a frame edge, or tap a frame, for a closer look. Use arrow keys to inspect each edge.</p>}
+        {!solid && <p id="laminated-colour-zoom-hint" className={styles.zoomHint}><span className={styles.desktopZoomHint}>Hover over a frame edge, or tap a frame, for a closer look. Use arrow keys to inspect each edge.</span><span className={styles.mobileZoomHint}>Tap a frame corner for a closer look. Use arrow keys to move across the finish.</span></p>}
         {solid ? <SolidColourCarousel colours={finishes.filter((finish): finish is SolidColour => "colour" in finish)} /> : <ul className={styles.grid} aria-label="Laminated frame colour options">
           {finishes.map((finish) => (
             <li key={finish.name} className={styles.card}>
@@ -70,7 +70,7 @@ function ColourCollection({ id, title, description, finishes, solid = false }: {
                     <LaminatedFramePreview name={finish.name} image={finish.image} imageClassName={styles.photo} />
                   </div>
                 )}
-                <figcaption><span>{finish.name}</span><span className={styles.mobileInspectHint}>Tap the frame for a closer look.</span><span className={styles.mobileDetail}>8× finish detail</span></figcaption>
+                <figcaption><span>{finish.name}</span><span className={styles.mobileInspectHint}>Tap the frame for a closer look.</span><span className={styles.mobileDetail}>Corner close-up</span></figcaption>
               </figure>
             </li>
           ))}

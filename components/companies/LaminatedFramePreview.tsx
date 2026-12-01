@@ -6,12 +6,16 @@ import { createPortal } from "react-dom";
 import { ZoomIn } from "lucide-react";
 import styles from "./LaminatedFramePreview.module.css";
 
-type Sample = { u: number; v: number; width: number; height: number; x: number; y: number; localX: number; localY: number };
+type Sample = { u: number; v: number; width: number; height: number; x: number; y: number; localX: number; localY: number; zoom: number };
+type FrameEdge = "top" | "bottom" | "left" | "right";
 const magnification = 8;
+const frameSamples: Record<FrameEdge, [number, number]> = { top: [0.5, 0.05], bottom: [0.5, 0.95], left: [0.06, 0.5], right: [0.94, 0.5] };
+const cornerSamples: Record<FrameEdge, [number, number]> = { top: [0.94, 0.05], bottom: [0.94, 0.15], left: [0.8, 0.05], right: [0.96, 0.09] };
 
 export default function LaminatedFramePreview({ name, image, imageClassName }: { name: string; image: string; imageClassName: string }) {
   const [open, setOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
+  const [zoom, setZoom] = useState(magnification);
   const trigger = useRef<HTMLButtonElement>(null);
   const photo = useRef<HTMLImageElement>(null);
   const popup = useRef<HTMLDivElement>(null);
@@ -30,15 +34,17 @@ export default function LaminatedFramePreview({ name, image, imageClassName }: {
     const css = getComputedStyle(element);
     const left = parseFloat(css.paddingLeft), right = parseFloat(css.paddingRight);
     const top = parseFloat(css.paddingTop), bottom = parseFloat(css.paddingBottom);
-    const scale = Math.min((bounds.width - left - right) / element.naturalWidth, (bounds.height - top - bottom) / element.naturalHeight);
+    const corner = css.objectFit === "cover";
+    const scale = (corner ? Math.max : Math.min)((bounds.width - left - right) / element.naturalWidth, (bounds.height - top - bottom) / element.naturalHeight);
     const width = element.naturalWidth * scale, height = element.naturalHeight * scale;
-    return { width, height, left: bounds.left + left + (bounds.width - left - right - width) / 2, top: bounds.top + top + (bounds.height - top - bottom - height) / 2 };
+    const [positionX, positionY] = css.objectPosition.split(" ").map(value => parseFloat(value) / 100);
+    return { width, height, corner, left: bounds.left + left + (bounds.width - left - right - width) * positionX, top: bounds.top + top + (bounds.height - top - bottom - height) * positionY };
   }, []);
 
   const point = (u: number, v: number, geometry: NonNullable<ReturnType<typeof measure>>): Sample => {
     const bounds = trigger.current!.getBoundingClientRect();
     const x = geometry.left + u * geometry.width, y = geometry.top + v * geometry.height;
-    return { u, v, width: geometry.width, height: geometry.height, x, y, localX: x - bounds.left, localY: y - bounds.top };
+    return { u, v, width: geometry.width, height: geometry.height, x, y, localX: x - bounds.left, localY: y - bounds.top, zoom: geometry.corner ? 2 : magnification };
   };
 
   const draw = useCallback(() => {
@@ -51,8 +57,8 @@ export default function LaminatedFramePreview({ name, image, imageClassName }: {
     popup.current.style.left = `${Math.max(12, Math.min(left, innerWidth - width - 12))}px`;
     popup.current.style.top = `${Math.max(84, Math.min(value.y - height / 2, innerHeight - height - 12))}px`;
     const center = detail.current.clientWidth / 2;
-    detail.current.style.backgroundSize = `${value.width * magnification}px ${value.height * magnification}px`;
-    detail.current.style.backgroundPosition = `${center - value.u * value.width * magnification}px ${center - value.v * value.height * magnification}px`;
+    detail.current.style.backgroundSize = `${value.width * value.zoom}px ${value.height * value.zoom}px`;
+    detail.current.style.backgroundPosition = `${center - value.u * value.width * value.zoom}px ${center - value.v * value.height * value.zoom}px`;
     if (marker.current) {
       marker.current.style.left = `${value.localX}px`;
       marker.current.style.top = `${value.localY}px`;
@@ -63,6 +69,7 @@ export default function LaminatedFramePreview({ name, image, imageClassName }: {
     sample.current = value;
     if (!open) {
       window.dispatchEvent(new CustomEvent("simmply:frame-finish-open", { detail: id }));
+      setZoom(value.zoom);
       setOpen(true);
     }
     else if (!frame.current) frame.current = requestAnimationFrame(() => { frame.current = 0; draw(); });
@@ -103,9 +110,13 @@ export default function LaminatedFramePreview({ name, image, imageClassName }: {
     };
   }, [open, id, measure]);
 
-  const focusEdge = (u = 0.5, v = 0.05) => {
+  const focusEdge = (edge: FrameEdge = "top") => {
     const geometry = measure();
-    if (geometry) { dismissed.current = false; show(point(u, v, geometry)); }
+    if (geometry) {
+      const [u, v] = (geometry.corner ? cornerSamples : frameSamples)[edge];
+      dismissed.current = false;
+      show(point(u, v, geometry));
+    }
   };
 
   return (
@@ -135,19 +146,22 @@ export default function LaminatedFramePreview({ name, image, imageClassName }: {
           else { if (!open) focusEdge(); setPinned(true); }
         }}
         onKeyDown={(event) => {
-          const edges: Record<string, [number, number]> = { ArrowUp: [0.5, 0.05], ArrowDown: [0.5, 0.95], ArrowLeft: [0.06, 0.5], ArrowRight: [0.94, 0.5] };
-          if (edges[event.key]) { event.preventDefault(); focusEdge(...edges[event.key]); }
+          const edges: Record<string, FrameEdge> = { ArrowUp: "top", ArrowDown: "bottom", ArrowLeft: "left", ArrowRight: "right" };
+          if (edges[event.key]) { event.preventDefault(); focusEdge(edges[event.key]); }
         }}
       >
-        <Image ref={photo} src={src} alt={`${name} finish on a window frame`} fill sizes="(min-width: 1024px) 230px, (min-width: 640px) 30vw, 112px" className={imageClassName} onLoad={() => { if (document.activeElement === trigger.current) focusEdge(); }} />
+        <picture>
+          <source media="(max-width: 639px)" srcSet={`/windows-doors/frame-colours/detail/${image}.webp`} type="image/webp" />
+          <Image ref={photo} src={src} alt={`${name} finish on a window frame`} fill sizes="(min-width: 1024px) 230px, (min-width: 640px) 30vw, 148px" className={imageClassName} onLoad={() => { if (document.activeElement === trigger.current) focusEdge(); }} />
+        </picture>
         {open && <span ref={marker} className={styles.marker} aria-hidden="true" />}
         <span className={styles.zoomBadge} aria-hidden="true"><ZoomIn size={15} /></span>
       </button>
       {open && createPortal(
         <div ref={popup} id={id} role="tooltip" className={styles.popup}>
           <div className={styles.header}><strong>{name}</strong><span>Finish close-up</span></div>
-          <div ref={detail} className={styles.detail} role="img" aria-label={`${name} frame finish at ${magnification} times magnification`} style={{ backgroundImage: `url('/windows-doors/frame-colours/detail/${image}.webp'), url('${src}')` }} />
-          <p className={styles.footer}>{magnification}× detail <span>{pinned ? "Tap frame again or press Esc to close" : "Move along the frame edge"}</span></p>
+          <div ref={detail} className={styles.detail} role="img" aria-label={`${name} frame finish at ${zoom} times magnification`} style={{ backgroundImage: `url('/windows-doors/frame-colours/detail/${image}.webp'), url('${src}')` }} />
+          <p className={styles.footer}>{zoom}× detail <span>{pinned ? "Tap frame again or press Esc to close" : "Move along the frame edge"}</span></p>
         </div>, document.body,
       )}
     </>
