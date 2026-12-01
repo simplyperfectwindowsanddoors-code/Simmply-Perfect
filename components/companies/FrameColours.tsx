@@ -1,10 +1,11 @@
 import Link from "next/link";
 import LaminatedFramePreview from "./LaminatedFramePreview";
+import SolidColourCarousel, { type SolidColour } from "./SolidColourCarousel";
 import styles from "./FrameColours.module.css";
 
-type Finish = { name: string; image: string } | { name: string; colour: string };
+type Finish = { name: string; image: string } | SolidColour;
 
-const solidFinishes: Finish[] = [
+const solidFinishes: SolidColour[] = [
   { name: "White", colour: "#ffffff" },
   { name: "Brown", colour: "#604234" },
   { name: "Gun Metal Grey", colour: "#19363e" },
@@ -58,7 +59,7 @@ function ColourCollection({ id, title, description, finishes, solid = false }: {
           <Link href="/contact" className={styles.contact}>Discuss frame colours</Link>
         </div>
         {!solid && <p id="laminated-colour-zoom-hint" className={styles.zoomHint}>Hover over a frame edge, or tap a frame, for a closer look. Use arrow keys to inspect each edge.</p>}
-        <ul className={`${styles.grid} ${solid ? styles.solidGrid : ""}`} aria-label={solid ? "Solid frame colour options" : "Laminated frame colour options"}>
+        {solid ? <SolidColourCarousel colours={finishes.filter((finish): finish is SolidColour => "colour" in finish)} /> : <ul className={styles.grid} aria-label="Laminated frame colour options">
           {finishes.map((finish) => (
             <li key={finish.name} className={styles.card}>
               <figure>
@@ -69,11 +70,11 @@ function ColourCollection({ id, title, description, finishes, solid = false }: {
                     <LaminatedFramePreview name={finish.name} image={finish.image} imageClassName={styles.photo} />
                   </div>
                 )}
-                <figcaption>{finish.name}</figcaption>
+                <figcaption><span>{finish.name}</span><span className={styles.mobileInspectHint}>Tap the frame for a closer look.</span><span className={styles.mobileDetail}>8× finish detail</span></figcaption>
               </figure>
             </li>
           ))}
-        </ul>
+        </ul>}
       </div>
     </section>
   );

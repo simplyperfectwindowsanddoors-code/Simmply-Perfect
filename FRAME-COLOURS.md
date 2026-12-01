@@ -2,9 +2,9 @@
 
 Added two scoped, responsive colour sections after Materials. Solid is first, with White, Brown, Gun Metal Grey and Black. Laminated follows with Walnut, Golden Oak, Red Oak, Gun Metal Grey and Jet Black. The original hero JSX is unchanged; existing page sections, data, forms, metadata and business integrations are untouched.
 
-The implementation is in `components/companies/FrameColours.tsx` and its CSS module, imported once by `app/windows-doors/page.tsx`. Both groups share their headings, card styling and contact link. Solid uses four columns on desktop and two on smaller screens. Laminated uses five columns on desktop, three on tablet and two on mobile, with only its odd final tile centered. Images use `next/image` with reserved dimensions and lazy loading.
+The implementation is in `components/companies/FrameColours.tsx` and its CSS module, imported once by `app/windows-doors/page.tsx`. Both groups share their headings, card styling and contact link. Solid uses an automatically scrolling strip. Laminated uses five columns on desktop, three on tablet and compact full-width rows on mobile, with the frame on the left and its name and inspection hint on the right. Images use `next/image` with reserved dimensions and lazy loading.
 
-Solid samples use lightweight CSS fills selected visually from the supplied reference, without claiming pixel-exact or physical-colour matching. White has a subtle visible border. All samples have visible names; decorative fills are hidden from assistive technology. Sections have distinct IDs and named lists. Solid samples require no client interaction or new dependencies.
+Solid samples use lightweight CSS fills selected visually from the supplied reference, without claiming pixel-exact or physical-colour matching. White has a subtle visible border. All samples have visible names; decorative fills and repeated carousel copies are hidden from assistive technology. Sections have distinct IDs and named lists. The carousel uses the existing visible-animation hook without new dependencies.
 
 ## Reference imagery
 
@@ -20,7 +20,7 @@ Frame examples were rendered from the existing `public/catalogs/UPVC-windows/Cas
 - Desktop/mobile screenshots inspected at `/tmp/frame-colours/preview-1440.png` and `/tmp/frame-colours/preview-390.png`.
 - No forms, APIs, booking/payment/email behavior, metadata, canonicals, sitemap or robots were modified.
 
-## Solid section validation
+## Initial Solid section validation
 
 - Clean production build and TypeScript compilation passed; lint remains at zero errors and 60 existing warnings.
 - Eight browser widths (320, 375, 390, 414, 768, 1024, 1280 and 1440px) passed: Solid appears immediately above Laminated, all nine labels are in order, White is bounded, Black remains in the same mobile row as Gun Metal Grey, and there is no horizontal overflow.
@@ -44,3 +44,17 @@ The user authorized pushing the implemented colour sections and magnifier. A fre
 An intermittent hover issue found during the final check was corrected: queued page-scroll events no longer dismiss an unchanged sample, and hovering can resume after actual scrolling or resizing without leaving the frame first. Regression checks verified both queued-scroll stability and actual-scroll dismissal. Independent code review found no material blockers.
 
 Hostinger must deploy the updated main branch before the changes appear on the live site; local checks do not verify deployment completion.
+
+## Automatic Solid strip and mobile laminated rows
+
+`SolidColourCarousel.tsx` scrolls at 60 pixels per second, matching the existing Windows & Doors collection strips. Three repeated groups fill the viewport while wrapping at the measured group boundary. Hover and keyboard focus pause movement; mouse dragging, native mobile swiping and keyboard scrolling remain available. Gesture timing resumes autoplay after interaction. The shared hook stops work when offscreen, in a hidden tab or when reduced motion is requested. Timer cleanup is independent of measurement updates, avoiding an unintended permanent pause after a parent render.
+
+Below 640px, laminated cards use a 112px frame preview beside the finish name, inspection hint and 8× detail label. Every finish has the same full-width alignment; the desktop/tablet grids are preserved. Image `sizes` now matches the mobile preview width to avoid requesting unnecessarily large thumbnails. The existing magnifier, colour names, sample values and image assets are retained. No hero, form, API, metadata or unrelated section was edited.
+
+Validation for this update:
+
+- Production build and TypeScript compilation passed. Full lint has zero errors and 60 existing warnings; all four existing regression tests passed.
+- Browser checks passed at 320, 375, 390, 414, 768, 1024, 1280 and 1440px: no horizontal overflow, four accessible Solid colours with hidden repeats, correct finish order, aligned mobile rows and unchanged desktop/tablet column counts.
+- Measured autoplay moved 66px in 1.1 seconds. Hover/focus pause, mouse dragging, native mobile swiping with resumed autoplay, keyboard scrolling, loop wrapping, reduced-motion handling and offscreen suspension passed.
+- All five laminated finishes passed desktop border inspection, keyboard controls and viewport-bound checks. A fresh mobile touch session passed magnifier open/toggle, outside dismissal and scroll dismissal. No browser exceptions were observed.
+- Runtime checks passed for all 14 pages, 13 sitemap entries, metadata, robots, API policies and media/PDF assets. Desktop/mobile screenshots were inspected.

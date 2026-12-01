@@ -139,7 +139,7 @@ export default function LaminatedFramePreview({ name, image, imageClassName }: {
           if (edges[event.key]) { event.preventDefault(); focusEdge(...edges[event.key]); }
         }}
       >
-        <Image ref={photo} src={src} alt={`${name} finish on a window frame`} fill sizes="(min-width: 1024px) 230px, (min-width: 640px) 30vw, 45vw" className={imageClassName} onLoad={() => { if (document.activeElement === trigger.current) focusEdge(); }} />
+        <Image ref={photo} src={src} alt={`${name} finish on a window frame`} fill sizes="(min-width: 1024px) 230px, (min-width: 640px) 30vw, 112px" className={imageClassName} onLoad={() => { if (document.activeElement === trigger.current) focusEdge(); }} />
         {open && <span ref={marker} className={styles.marker} aria-hidden="true" />}
         <span className={styles.zoomBadge} aria-hidden="true"><ZoomIn size={15} /></span>
       </button>
