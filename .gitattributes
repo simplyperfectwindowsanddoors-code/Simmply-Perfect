@@ -1,0 +1,2 @@
+# Treat PDF assets as binary files to preserve their bytes and avoid text diffs.
+*.pdf binary

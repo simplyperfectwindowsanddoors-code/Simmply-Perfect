@@ -196,12 +196,30 @@ export const interiorCatalogues = [
     "title": "Balcony",
     "description": "Seating, greenery and outdoor-inspired spaces for unwinding.",
     "size": "13.7 MB"
+  },
+  {
+    "id": "tv-unit",
+    "pages": 73,
+    "url": "/catalogs/interiors/tv-unit-catalogue.pdf",
+    "cover": "/interiors/catalogues/tv-unit.webp",
+    "title": "TV Unit",
+    "description": "Media walls, display shelving and TV storage.",
+    "size": "90.9 MB"
+  },
+  {
+    "id": "shoe-rack",
+    "pages": 58,
+    "url": "/catalogs/interiors/shoe-rack-catalogue.pdf",
+    "cover": "/interiors/catalogues/shoe-rack.webp",
+    "title": "Shoe Rack",
+    "description": "Entryway furniture and organised shoe storage.",
+    "size": "92.8 MB"
   }
 ];
 
 export const residentialDesigns = [
-  { title: "TV Unit Catalogue", description: "Media walls, display shelving and TV storage.", request: "Request TV Unit PDF" },
-  { title: "Shoe Rack Catalogue", description: "Entryway furniture and organised shoe storage.", request: "Request Shoe Rack PDF" },
+  { title: "TV Unit Catalogue", description: "Media walls, display shelving and TV storage.", catalogue: "tv-unit" },
+  { title: "Shoe Rack Catalogue", description: "Entryway furniture and organised shoe storage.", catalogue: "shoe-rack" },
   { title: "Bedroom Cupboards", description: "Wardrobes and storage planned around your room.", request: "Discuss cupboard designs" },
   { title: "Children’s Bedroom Cupboards", description: "Easy-to-use storage for clothes, books and everyday essentials.", request: "Discuss children’s storage" },
   { title: "Living Room Catalogue", description: "Seating, display spaces and coordinated living-room ideas.", catalogue: "living-room" },

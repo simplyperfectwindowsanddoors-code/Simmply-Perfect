@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { Download, ExternalLink, Eye, FileText, Maximize2, Minimize2, X } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Download, ExternalLink, Eye, FileText, Maximize2, Minimize2, X } from "lucide-react";
 import PdfViewer from "@/components/catalogs/PdfViewer";
 import { interiorCatalogues } from "@/data/interiors";
 import styles from "./Interiors.module.css";
@@ -12,6 +12,9 @@ type Catalogue = { id: string; pages: number; url: string; cover: string; title:
 
 export default function CatalogueExplorer({ catalogues = interiorCatalogues, context = "interiors" }: { catalogues?: Catalogue[]; context?: "interiors" | "metalworks" } = {}) {
   const metal = context === "metalworks";
+  const catalogueListId = useId();
+  const catalogueList = useRef<HTMLDivElement>(null);
+  const [scrollable, setScrollable] = useState({ previous: false, next: false });
   const [selected, setSelected] = useState<Catalogue | null>(null);
   const [expanded, setExpanded] = useState(false);
   const preview = useRef<HTMLDivElement>(null);
@@ -19,6 +22,27 @@ export default function CatalogueExplorer({ catalogues = interiorCatalogues, con
   const trigger = useRef<HTMLButtonElement | null>(null);
   const expandButton = useRef<HTMLButtonElement>(null);
   const [reservedHeight, setReservedHeight] = useState(0);
+
+  const updateScrollControls = () => {
+    const list = catalogueList.current;
+    if (!list) return;
+    const previous = list.scrollLeft > 1;
+    const next = list.scrollLeft + list.clientWidth < list.scrollWidth - 1;
+    setScrollable((current) => current.previous === previous && current.next === next ? current : { previous, next });
+  };
+
+  useEffect(() => {
+    if (metal || !catalogueList.current) return;
+    const observer = new ResizeObserver(updateScrollControls);
+    observer.observe(catalogueList.current);
+    return () => observer.disconnect();
+  }, [metal, catalogues.length]);
+
+  const scrollCatalogues = (direction: number) => {
+    const list = catalogueList.current;
+    if (!list) return;
+    list.scrollBy({ left: direction * list.clientWidth, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
 
   useEffect(() => {
     if (!selected) return;
@@ -62,7 +86,11 @@ export default function CatalogueExplorer({ catalogues = interiorCatalogues, con
 
   return (
     <>
-      <div className={`${styles.catalogues} ${metal ? styles.metalCatalogues : ""}`}>
+      {!metal && <div className={styles.catalogueScrollControls}>
+        <button type="button" className={styles.iconButton} aria-label="Scroll to previous catalogues" aria-controls={catalogueListId} disabled={!scrollable.previous} onClick={() => scrollCatalogues(-1)}><ChevronLeft size={20} aria-hidden="true" /></button>
+        <button type="button" className={styles.iconButton} aria-label="Scroll to next catalogues" aria-controls={catalogueListId} disabled={!scrollable.next} onClick={() => scrollCatalogues(1)}><ChevronRight size={20} aria-hidden="true" /></button>
+      </div>}
+      <div id={catalogueListId} ref={catalogueList} className={`${styles.catalogues} ${metal ? styles.metalCatalogues : styles.interiorCatalogues}`} role={metal ? undefined : "region"} aria-label={metal ? undefined : "Interior design catalogues"} tabIndex={metal ? undefined : 0} onScroll={metal ? undefined : updateScrollControls}>
         {catalogues.map((catalogue) => (
           <article key={catalogue.id} className={styles.catalogue}>
             <button type="button" className={styles.book} aria-label={`Preview ${catalogue.title} catalogue`} onClick={(event) => { trigger.current = event.currentTarget; setSelected(catalogue); }}>
