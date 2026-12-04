@@ -214,6 +214,15 @@ export const interiorCatalogues = [
     "title": "Shoe Rack",
     "description": "Entryway furniture and organised shoe storage.",
     "size": "92.8 MB"
+  },
+  {
+    "id": "false-ceiling",
+    "pages": 103,
+    "url": "/catalogs/interiors/false-ceiling-catalogue.pdf",
+    "cover": "/interiors/catalogues/false-ceiling.webp",
+    "title": "False Ceiling",
+    "description": "False ceiling designs and lighting inspiration for your interiors.",
+    "size": "59.0 MB"
   }
 ];
 
