@@ -223,6 +223,87 @@ export const interiorCatalogues = [
     "title": "False Ceiling",
     "description": "False ceiling designs and lighting inspiration for your interiors.",
     "size": "59.0 MB"
+  },
+  {
+    "id": "bedroom-wardrobe",
+    "pages": 123,
+    "url": "/catalogs/interiors/bedroom-wardrobe-catalogue.pdf",
+    "cover": "/interiors/catalogues/bedroom-wardrobe.webp",
+    "title": "Bedroom Wardrobe",
+    "description": "Bedroom wardrobe designs and storage inspiration.",
+    "size": "24.0 MB"
+  },
+  {
+    "id": "boutique-interiors",
+    "pages": 103,
+    "url": "/catalogs/interiors/boutique-interiors-catalogue.pdf",
+    "cover": "/interiors/catalogues/boutique-interiors.webp",
+    "title": "Boutique Interiors",
+    "description": "Boutique interior designs and display inspiration.",
+    "size": "42.5 MB"
+  },
+  {
+    "id": "food-stall",
+    "pages": 103,
+    "url": "/catalogs/interiors/food-stall-catalogue.pdf",
+    "cover": "/interiors/catalogues/food-stall.webp",
+    "title": "Food Stall",
+    "description": "Food stall and food outlet interior designs.",
+    "size": "33.5 MB"
+  },
+  {
+    "id": "kids-bedroom-wardrobe",
+    "pages": 103,
+    "url": "/catalogs/interiors/kids-bedroom-wardrobe-catalogue.pdf",
+    "cover": "/interiors/catalogues/kids-bedroom-wardrobe.webp",
+    "title": "Kids’ Bedroom Wardrobe",
+    "description": "Wardrobe designs for children’s bedrooms.",
+    "size": "20.2 MB"
+  },
+  {
+    "id": "kitchen",
+    "pages": 103,
+    "url": "/catalogs/interiors/kitchen-catalogue.pdf",
+    "cover": "/interiors/catalogues/kitchen.webp",
+    "title": "Kitchen",
+    "description": "Kitchen layouts, cabinetry and design inspiration.",
+    "size": "20.8 MB"
+  },
+  {
+    "id": "roof-panel-design",
+    "pages": 103,
+    "url": "/catalogs/interiors/roof-panel-design-catalogue.pdf",
+    "cover": "/interiors/catalogues/roof-panel-design.webp",
+    "title": "Roof Panel Designs",
+    "description": "Roof panel designs, patterns and finishes.",
+    "size": "31.6 MB"
+  },
+  {
+    "id": "sliding-wardrobe",
+    "pages": 123,
+    "url": "/catalogs/interiors/sliding-wardrobe-catalogue.pdf",
+    "cover": "/interiors/catalogues/sliding-wardrobe.webp",
+    "title": "Sliding Wardrobe",
+    "description": "Sliding wardrobe designs and storage inspiration.",
+    "size": "25.6 MB"
+  },
+  {
+    "id": "wall-panel-design",
+    "pages": 404,
+    "url": "/catalogs/interiors/wall-panel-design-catalogue.pdf",
+    "cover": "/interiors/catalogues/wall-panel-design.webp",
+    "title": "Wall Panel Designs",
+    "description": "Wall panel textures, styles and design possibilities.",
+    "size": "87.6 MB"
+  },
+  {
+    "id": "wallpaper",
+    "pages": 103,
+    "url": "/catalogs/interiors/wallpaper-catalogue.pdf",
+    "cover": "/interiors/catalogues/wallpaper.webp",
+    "title": "Wallpaper",
+    "description": "Wallpaper patterns, textures and interior inspiration.",
+    "size": "32.9 MB"
   }
 ];
 
